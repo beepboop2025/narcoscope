@@ -1,10 +1,10 @@
 {
   "schemaVersion": "narcoscope.newsroom.manifest.v1",
   "pipelineVersion": "narcoscope.newsroom.pipeline.v2",
-  "generatedAt": "2026-11-28T00:00:00.000Z",
+  "generatedAt": "2026-11-29T00:00:00.000Z",
   "articleId": "narcoscope.newsroom.china-linked-precursor-incidents-official-record",
-  "revisionHash": "86417dd55ae5ebc5b9f00b9e795b7ea657751973b8e4da6b5d23f3f9e7a68b6f",
-  "contentHash": "2d65c845eb17a45676ddde23cd3a277ed329ba409ff9c2b4d04cccef0fa1b0b7",
+  "revisionHash": "6e84ad83521c577b5d28ca1b7ef963bb60a7900d949ca0ae8c091fe13b5a9d18",
+  "contentHash": "89d139d3b41582cfba93eb29524ac589bbcbc581b978b22d3eb1946eb8ee7970",
   "verificationReceipt": {
     "receiptVersion": "narcoscope.newsroom.verification-receipt.v1",
     "evaluationProfile": {
@@ -659,7 +659,7 @@
     },
     "editorialCompleteness": {
       "correctionsStatus": "none_recorded",
-      "updateHistoryEventCount": 106,
+      "updateHistoryEventCount": 107,
       "initialPublicationRecorded": true,
       "rightToReplyStatus": "not_required",
       "outreachPerformed": false,
@@ -681,10 +681,10 @@
     },
     "deterministicHashes": {
       "algorithm": "sha256",
-      "revisionHash": "86417dd55ae5ebc5b9f00b9e795b7ea657751973b8e4da6b5d23f3f9e7a68b6f",
-      "machineBriefContentHash": "322d134891fa43c8a7327e78d373dc3043c24bf092ba9c75227089948f8cff81",
+      "revisionHash": "6e84ad83521c577b5d28ca1b7ef963bb60a7900d949ca0ae8c091fe13b5a9d18",
+      "machineBriefContentHash": "df54f4df9236c199837e61e980d07870c7f4395f62fd6c480a696910b61e8478",
       "dossierContentHashScope": "canonical JSON of the dossier including this receipt and excluding the top-level contentHash field",
-      "dossierContentHash": "2d65c845eb17a45676ddde23cd3a277ed329ba409ff9c2b4d04cccef0fa1b0b7"
+      "dossierContentHash": "89d139d3b41582cfba93eb29524ac589bbcbc581b978b22d3eb1946eb8ee7970"
     },
     "failures": [],
     "passed": true
@@ -694,13 +694,13 @@
       "id": "china-public-aggregate-bridge",
       "path": "public/data/narcoscope-palimpsest-v1.json",
       "bytes": 16462,
-      "sha256": "0db2c5a2faece80c0005b101ce0ce041bb5ea80358260f9a1f006676c938a8b1"
+      "sha256": "35b21c85190c38a085c4fc59800f2454edddd841e8c43219ef5d4ec808e82afa"
     },
     {
       "id": "cdc-vsrr-offline-snapshot",
       "path": "src/data/overdose.json",
       "bytes": 490692,
-      "sha256": "eaf50eb0a94069542f6b408510be2f3d42f29f8ac9d5dc1092533da08e7fb510"
+      "sha256": "414c7843bd6a6f49a9193fd3158d0787b510bb4b6d3fc1a196c86ba9fa4c0b15"
     },
     {
       "id": "official-source-capabilities",
@@ -733,33 +733,33 @@
   "artifacts": [
     {
       "file": "china-linked-precursor-incidents-official-record.dossier.json",
-      "bytes": 106196,
-      "sha256": "33c154788cec06b3c6171cbf0f5449ea48f5bbd4efc522fa7705287ce92fae8f"
+      "bytes": 106489,
+      "sha256": "152ab2021177a3957808853f689ed9b3712d92ecca8bb4d9edab75e8af05faad"
     },
     {
       "file": "china-linked-precursor-incidents-official-record.html",
-      "bytes": 81161,
-      "sha256": "00fc55d40c87acf670294a271e55774bc01fe1e2d0664234234addb72320e6d3"
+      "bytes": 81479,
+      "sha256": "595cfd52367fa57c89a8a9abbfd81b8a1bdd3cb124fe5b8963b9c00605299a35"
     },
     {
       "file": "china-linked-precursor-incidents-official-record.machine-brief.json",
       "bytes": 8666,
-      "sha256": "6afa7ebcf9c9430363ff756083756439f4a60d6af7c205def3b1398e49bfa1ca"
+      "sha256": "83e6e6c769181870f6287c402a312f39f00a10317b698b9b8b857da4116eb604"
     },
     {
       "file": "feed.json",
-      "bytes": 77031,
-      "sha256": "a9d258a547c4bb110e40cf920ea1a4cc7ddf94af9fab7251db39b27e0fc56807"
+      "bytes": 77357,
+      "sha256": "4b6b47faa4699a24439c1d21f8b9313ad8b5af32d45a3b11561abacc72549c74"
     },
     {
       "file": "feed.xml",
-      "bytes": 93284,
-      "sha256": "8e737f30b5202fab8fb73e9cfa877c4ce58eee057362a52f3b10d5f02fb795bb"
+      "bytes": 93672,
+      "sha256": "5b2c646e32607b8d46dbc5cf9b856bdbc72433162b8c14e385f4a6a3aa7f35f8"
     },
     {
       "file": "index.json",
       "bytes": 1746,
-      "sha256": "cd0ad3e3710d49472f73f935c62694176b8afdcc055c5f466c2c08abd8a2ee05"
+      "sha256": "3cb5e62d9274568dc4b009077839644bda42ae7a369b039005e1e859b61f046e"
     }
   ]
 }
