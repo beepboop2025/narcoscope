@@ -1,6 +1,6 @@
 {
   "schema": "narcoscope.evidence-wire.v1",
-  "generatedAt": "2026-12-02T21:42:00.506Z",
+  "generatedAt": "2026-12-02T22:13:38.271Z",
   "status": "partial",
   "window": {
     "start": "2026-08-19T12:00:00.000Z",
@@ -14,7 +14,7 @@
       "sourceId": "europol-news",
       "sourceName": "Europol · Newsroom",
       "publishedAt": null,
-      "retrievedAt": "2026-12-02T21:42:00.506Z",
+      "retrievedAt": "2026-12-02T22:13:38.271Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -82,7 +82,7 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-02T12:00:00.000Z",
-      "retrievedAt": "2026-12-02T21:31:19.771Z",
+      "retrievedAt": "2026-12-02T22:13:38.271Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "conviction",
@@ -140,6 +140,23 @@
       "legalStage": "sentencing",
       "topics": [
         "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-8d84a5f3c71a47b1df1d",
+      "title": "MS-13 Gang Member Convicted of Racketeering and Murder Charges",
+      "url": "https://www.justice.gov/usao-edny/pr/ms-13-gang-member-convicted-racketeering-and-murder-charges",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-02T12:00:00.000Z",
+      "retrievedAt": "2026-12-02T22:13:38.271Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "conviction",
+      "topics": [
+        "organized crime"
       ],
       "countries": [],
       "publicationAllowed": true
@@ -225,6 +242,40 @@
       "legalStage": "sentencing",
       "topics": [
         "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-d446f60c1261f3e34654",
+      "title": "ALABAMA MAN SENTENCED TO OVER 30 YEARS IN PRISON FOR METHAMPHETAMINE OFFENSE",
+      "url": "https://www.justice.gov/usao-sdms/pr/alabama-man-sentenced-over-30-years-prison-methamphetamine-offense",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-02T12:00:00.000Z",
+      "retrievedAt": "2026-12-02T22:13:38.271Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "sentencing",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-d6b992d20230e541e690",
+      "title": "Sex Offender Sentenced to Decade in Prison for Child Pornography and Firearm Offenses",
+      "url": "https://www.justice.gov/usao-ma/pr/sex-offender-sentenced-decade-prison-child-pornography-and-firearm-offenses",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-02T12:00:00.000Z",
+      "retrievedAt": "2026-12-02T22:13:38.271Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "sentencing",
+      "topics": [
+        "arms trafficking"
       ],
       "countries": [],
       "publicationAllowed": true
@@ -674,64 +725,13 @@
       "publicationAllowed": true
     },
     {
-      "id": "doj-justice-news-c95d7514e3efd2abfc9e",
-      "title": "Columbus Man Sentenced to 15 Years for Trafficking Methamphetamine",
-      "url": "https://www.justice.gov/usao-mdga/pr/columbus-man-sentenced-15-years-trafficking-methamphetamine",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-01T12:00:00.000Z",
-      "retrievedAt": "2026-12-01T20:30:28.975Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "sentencing",
-      "topics": [
-        "drug markets"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-d59d5fde8d545df8e31f",
-      "title": "Philadelphia Man Sentenced to 24 Months for Unlawfully Possessing a Firearm as a Convicted Felon",
-      "url": "https://www.justice.gov/usao-vt/pr/philadelphia-man-sentenced-24-months-unlawfully-possessing-firearm-convicted-felon",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-01T12:00:00.000Z",
-      "retrievedAt": "2026-12-02T00:49:21.677Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "sentencing",
-      "topics": [
-        "arms trafficking"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-d66399d5d7982e36d69a",
-      "title": "Florida Man Indicted in El Paso with Providing Material Support to a Designated Foreign Terrorist Organization as Homeland Security Task Force Cracks Down on Stolen Vehicles Being Placed in Cartel Hands",
-      "url": "https://www.justice.gov/usao-wdtx/pr/florida-man-indicted-el-paso-providing-material-support-designated-foreign-terrorist",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-01T12:00:00.000Z",
-      "retrievedAt": "2026-12-01T20:30:28.975Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "designation",
-      "topics": [
-        "organized crime"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
       "id": "un-news-law-crime-b32300c307efc4b019db",
       "title": "Digital tools fuel a new era of human trafficking, UN report reveals",
       "url": "https://news.un.org/feed/view/en/story/2026/11/1168900",
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-11-30T12:00:00.000Z",
-      "retrievedAt": "2026-12-02T21:42:00.506Z",
+      "retrievedAt": "2026-12-02T22:13:38.271Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -748,7 +748,7 @@
       "sourceId": "treasury-press",
       "sourceName": "U.S. Treasury · Press releases",
       "publishedAt": "2026-11-19T15:00:00.000Z",
-      "retrievedAt": "2026-12-02T21:42:00.506Z",
+      "retrievedAt": "2026-12-02T22:13:38.271Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "designation",
@@ -920,7 +920,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-10-09T12:00:00.000Z",
-      "retrievedAt": "2026-12-02T21:42:00.506Z",
+      "retrievedAt": "2026-12-02T22:13:38.271Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -937,7 +937,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-10-03T12:00:00.000Z",
-      "retrievedAt": "2026-12-02T21:42:00.506Z",
+      "retrievedAt": "2026-12-02T22:13:38.271Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -954,7 +954,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-08-19T12:00:00.000Z",
-      "retrievedAt": "2026-12-02T21:42:00.506Z",
+      "retrievedAt": "2026-12-02T22:13:38.271Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -970,21 +970,21 @@
       "id": "doj-justice-news",
       "name": "U.S. Department of Justice · Justice News",
       "url": "https://www.justice.gov/news/rss",
-      "status": "aging",
-      "checkedAt": "2026-12-02T21:42:00.506Z",
-      "lastSuccessAt": "2026-12-02T21:31:19.771Z",
+      "status": "fresh",
+      "checkedAt": "2026-12-02T22:13:38.271Z",
+      "lastSuccessAt": "2026-12-02T22:13:38.271Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 120,
       "rights": "Public U.S. government release metadata; NarcoScope republishes titles, links and source clocks only.",
-      "detail": "Bounded fetch failed: HTTP 403"
+      "detail": "25 source items read · 4 current in-scope · 40 retained metadata items published"
     },
     {
       "id": "un-news-law-crime",
       "name": "United Nations News · Law and crime prevention",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/law-and-crime-prevention/feed/rss.xml",
       "status": "fresh",
-      "checkedAt": "2026-12-02T21:42:00.506Z",
-      "lastSuccessAt": "2026-12-02T21:42:00.506Z",
+      "checkedAt": "2026-12-02T22:13:38.271Z",
+      "lastSuccessAt": "2026-12-02T22:13:38.271Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 180,
       "rights": "Public United Nations feed metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -995,8 +995,8 @@
       "name": "Europol · Newsroom",
       "url": "https://www.europol.europa.eu/cms/api/rss/news",
       "status": "fresh",
-      "checkedAt": "2026-12-02T21:42:00.506Z",
-      "lastSuccessAt": "2026-12-02T21:42:00.506Z",
+      "checkedAt": "2026-12-02T22:13:38.271Z",
+      "lastSuccessAt": "2026-12-02T22:13:38.271Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 180,
       "rights": "Public European Union agency feed metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1007,8 +1007,8 @@
       "name": "U.S. Treasury · Press releases",
       "url": "https://home.treasury.gov/news/press-releases",
       "status": "fresh",
-      "checkedAt": "2026-12-02T21:42:00.506Z",
-      "lastSuccessAt": "2026-12-02T21:42:00.506Z",
+      "checkedAt": "2026-12-02T22:13:38.271Z",
+      "lastSuccessAt": "2026-12-02T22:13:38.271Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 240,
       "rights": "Public U.S. government release metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1019,8 +1019,8 @@
       "name": "Palimpsest · newswire publication-rights receipt",
       "url": "https://www.palimpsest.info/readings/newswire-latest.json",
       "status": "restricted",
-      "checkedAt": "2026-12-02T21:42:00.506Z",
-      "lastSuccessAt": "2026-12-02T21:42:00.506Z",
+      "checkedAt": "2026-12-02T22:13:38.271Z",
+      "lastSuccessAt": "2026-12-02T22:13:38.271Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
       "rights": "Receipt only. Source content remains suppressed whenever Palimpsest publication_allowed is false.",
@@ -1031,7 +1031,7 @@
       "name": "Seiche · global money-market context",
       "url": "https://api.seiche.info/api/v2/money-markets",
       "status": "stale",
-      "checkedAt": "2026-12-02T21:42:00.506Z",
+      "checkedAt": "2026-12-02T22:13:38.271Z",
       "lastSuccessAt": "2026-10-06T07:01:59.134Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
@@ -1043,12 +1043,12 @@
       "name": "Seiche · capital-market context",
       "url": "https://api.seiche.info/api/v2/world-markets?section=capital_markets",
       "status": "fresh",
-      "checkedAt": "2026-12-02T21:42:00.506Z",
-      "lastSuccessAt": "2026-12-02T21:42:00.506Z",
+      "checkedAt": "2026-12-02T22:13:38.271Z",
+      "lastSuccessAt": "2026-12-02T22:13:38.271Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
       "rights": "Read-only economic context receipt. Values never become NarcoScope illicit-market facts or person-level inferences.",
-      "detail": "seiche.world-markets.v1 · generated 2026-12-02T21:33:48.000Z"
+      "detail": "seiche.world-markets.v1 · generated 2026-12-02T22:05:46.000Z"
     }
   ],
   "caveats": [
