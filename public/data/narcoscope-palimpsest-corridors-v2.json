@@ -2,7 +2,7 @@
   "$schema": "./narcoscope-palimpsest-corridors-v2.schema.json",
   "schemaVersion": "narcoscope.palimpsest.corridor-aggregate.v2",
   "artifactId": "narcoscope.china-pakistan-myanmar.official-coverage",
-  "dataAsOf": "2026-12-04",
+  "dataAsOf": "2026-12-05",
   "geographies": [
     {
       "country": "China",
@@ -55,10 +55,10 @@
         "title": "World Drug Report 2026, Statistical Annex 8.1: Prices and purities of drugs",
         "url": "https://www.unodc.org/documents/data-and-analysis/WDR_2026/Annex/8.1_Prices_and_purities_of_drugs.xlsx",
         "sourceEdition": "2026",
-        "localDataDate": "2026-12-04",
+        "localDataDate": "2026-12-05",
         "input": {
           "path": "src/data/prices.ts",
-          "sha256": "0340fed9bf0fd42f31004d392eadfab10748d6edef8dd5d7ac723d62a6e84bdf"
+          "sha256": "4f2dcee07320dc0ab18907031775a2d25e23c8db8b6e2cf1ab9a8c5ed84de7f6"
         }
       },
       "data": null,
@@ -266,17 +266,17 @@
         "kind": "snapshot",
         "fromYear": null,
         "toYear": null,
-        "snapshotDate": "2026-12-04"
+        "snapshotDate": "2026-12-05"
       },
       "provenance": {
         "publisher": "US Department of the Treasury, Office of Foreign Assets Control",
         "title": "US Treasury OFAC - Specially Designated Nationals List",
         "url": "https://sanctionslist.ofac.treas.gov/Home/SdnList",
         "sourceEdition": "SDN snapshot",
-        "localDataDate": "2026-12-04",
+        "localDataDate": "2026-12-05",
         "input": {
           "path": "src/data/designations.json",
-          "sha256": "72d3de5456f79394e7dd87eef467ba6c97cf7a5e5af17b7fd30a6b81d5f5d2b9"
+          "sha256": "72ae7da26a9f6dbdc587f7630ea66c3dcc8629662b5ef59a3ebf5b3e6e047195"
         }
       },
       "data": {
