@@ -1,6 +1,6 @@
 {
   "schema": "narcoscope.evidence-wire.v1",
-  "generatedAt": "2026-12-07T21:44:42.144Z",
+  "generatedAt": "2026-12-07T22:05:25.737Z",
   "status": "partial",
   "window": {
     "start": "2026-08-19T12:00:00.000Z",
@@ -14,7 +14,7 @@
       "sourceId": "europol-news",
       "sourceName": "Europol · Newsroom",
       "publishedAt": null,
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -31,7 +31,7 @@
       "sourceId": "europol-news",
       "sourceName": "Europol · Newsroom",
       "publishedAt": null,
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -48,7 +48,7 @@
       "sourceId": "europol-news",
       "sourceName": "Europol · Newsroom",
       "publishedAt": null,
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -76,6 +76,23 @@
       "publicationAllowed": true
     },
     {
+      "id": "doj-justice-news-1396ccabecf54d904d04",
+      "title": "Illegal Alien from Mexico Indicted for Drug Trafficking and Illegal Reentry in the United States",
+      "url": "https://www.justice.gov/usao-ut/pr/illegal-alien-mexico-indicted-drug-trafficking-and-illegal-reentry-united-states",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-07T12:00:00.000Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "charge",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
       "id": "doj-justice-news-157150341100ad04ff9d",
       "title": "Three Illinois Men Plead Guilty to Possession with Intent to Distribute Fentanyl and Cocaine",
       "url": "https://www.justice.gov/usao-mn/pr/three-illinois-men-plead-guilty-possession-intent-distribute-fentanyl-and-cocaine",
@@ -86,6 +103,23 @@
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "conviction",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-21548f290f1de16723e6",
+      "title": "Two High Ranking Members of the United Cartels Charged with Drug Trafficking and Firearms Offenses as Part of Homeland Security Task Force Initiative",
+      "url": "https://www.justice.gov/opa/pr/two-high-ranking-members-united-cartels-charged-drug-trafficking-and-firearms-offenses-part",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-07T12:00:00.000Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "charge",
       "topics": [
         "drug markets"
       ],
@@ -116,7 +150,7 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-07T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T21:55:10.702Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "conviction",
@@ -167,12 +201,29 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-07T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T21:55:10.702Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "sentencing",
       "topics": [
         "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-731ad00eae0834f74152",
+      "title": "Massachusetts Man Pleads Guilty to Illegal Possession and Transportation of Stolen Firearms and Ammunition as part of HSTF Investigation",
+      "url": "https://www.justice.gov/usao-ma/pr/massachusetts-man-pleads-guilty-illegal-possession-and-transportation-stolen-firearms",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-07T12:00:00.000Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "conviction",
+      "topics": [
+        "arms trafficking"
       ],
       "countries": [],
       "publicationAllowed": true
@@ -184,7 +235,7 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-07T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T21:55:10.702Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "charge",
@@ -201,7 +252,7 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-07T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T21:55:10.702Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "sentencing",
@@ -230,13 +281,30 @@
       "publicationAllowed": true
     },
     {
+      "id": "doj-justice-news-ad48f0f45cce831cefb8",
+      "title": "Worcester Man Pleads Guilty to Distributing Cocaine in HSTF Investigation",
+      "url": "https://www.justice.gov/usao-ma/pr/worcester-man-pleads-guilty-distributing-cocaine-hstf-investigation",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-07T12:00:00.000Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "conviction",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
       "id": "doj-justice-news-add15b15dffbdda8cba3",
       "title": "Repeat drug offender charged in 2 federal investigations",
       "url": "https://www.justice.gov/usao-sdoh/pr/repeat-drug-offender-charged-2-federal-investigations",
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-07T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "charge",
@@ -253,10 +321,27 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-07T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "report",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-e4258cbdd01b103d7439",
+      "title": "Detroit Man Pleads Guilty to Federal Drug Crime",
+      "url": "https://www.justice.gov/usao-sdwv/pr/detroit-man-pleads-guilty-federal-drug-crime-21",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-07T12:00:00.000Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "conviction",
       "topics": [
         "drug markets"
       ],
@@ -287,7 +372,7 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-07T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T21:55:10.702Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "charge",
@@ -708,98 +793,13 @@
       "publicationAllowed": true
     },
     {
-      "id": "doj-justice-news-ebbbfcc35d57d4466bc0",
-      "title": "Felon Indicted for Possession of a Stolen Firearm",
-      "url": "https://www.justice.gov/usao-nv/pr/felon-indicted-possession-stolen-firearm",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-04T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T17:23:29.207Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "charge",
-      "topics": [
-        "arms trafficking"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-ffc21a980723b0331d45",
-      "title": "Convicted felon on federal supervised release charged with illegal ammunition possession following fatal Uptown Dallas shooting",
-      "url": "https://www.justice.gov/usao-ndtx/pr/convicted-felon-federal-supervised-release-charged-illegal-ammunition-possession",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-04T12:00:00.000Z",
-      "retrievedAt": "2026-12-04T16:55:24.560Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "conviction",
-      "topics": [
-        "arms trafficking"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-03a883765eeb677bb040",
-      "title": "Estonian National Pleads Guilty to Laundering Health Care Fraud Proceeds",
-      "url": "https://www.justice.gov/opa/pr/estonian-foreign-national-pleads-guilty-laundering-health-care-fraud-proceeds",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-03T12:00:00.000Z",
-      "retrievedAt": "2026-12-04T14:39:42.724Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "conviction",
-      "topics": [
-        "illicit finance"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-1834543bf5e594d67b82",
-      "title": "Illegal alien pleads guilty to fentanyl trafficking",
-      "url": "https://www.justice.gov/usao-ks/pr/illegal-alien-pleads-guilty-fentanyl-trafficking",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-03T12:00:00.000Z",
-      "retrievedAt": "2026-12-04T14:39:42.724Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "conviction",
-      "topics": [
-        "drug markets"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-1f655656bab234a944e4",
-      "title": "13 Indianapolis Defendants Tied to “Father Killers” Gang Charged with RICO Conspiracy, Drug Trafficking Conspiracy, and Multiple Murders Following Homeland Security Task Force Investigation",
-      "url": "https://www.justice.gov/opa/pr/13-indianapolis-defendants-tied-father-killers-gang-charged-rico-conspiracy-drug-trafficking",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-03T12:00:00.000Z",
-      "retrievedAt": "2026-12-03T20:02:40.198Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "charge",
-      "topics": [
-        "drug markets"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
       "id": "un-news-law-crime-b32300c307efc4b019db",
       "title": "Digital tools fuel a new era of human trafficking, UN report reveals",
       "url": "https://news.un.org/feed/view/en/story/2026/11/1168900",
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-11-30T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -971,7 +971,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-10-09T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -988,7 +988,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-10-03T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -1005,7 +1005,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-08-19T12:00:00.000Z",
-      "retrievedAt": "2026-12-07T21:44:42.144Z",
+      "retrievedAt": "2026-12-07T22:05:25.737Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -1022,20 +1022,20 @@
       "name": "U.S. Department of Justice · Justice News",
       "url": "https://www.justice.gov/news/rss",
       "status": "fresh",
-      "checkedAt": "2026-12-07T21:44:42.144Z",
-      "lastSuccessAt": "2026-12-07T21:44:42.144Z",
+      "checkedAt": "2026-12-07T22:05:25.737Z",
+      "lastSuccessAt": "2026-12-07T22:05:25.737Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 120,
       "rights": "Public U.S. government release metadata; NarcoScope republishes titles, links and source clocks only.",
-      "detail": "25 source items read · 10 current in-scope · 40 retained metadata items published"
+      "detail": "25 source items read · 7 current in-scope · 40 retained metadata items published"
     },
     {
       "id": "un-news-law-crime",
       "name": "United Nations News · Law and crime prevention",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/law-and-crime-prevention/feed/rss.xml",
       "status": "fresh",
-      "checkedAt": "2026-12-07T21:44:42.144Z",
-      "lastSuccessAt": "2026-12-07T21:44:42.144Z",
+      "checkedAt": "2026-12-07T22:05:25.737Z",
+      "lastSuccessAt": "2026-12-07T22:05:25.737Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 180,
       "rights": "Public United Nations feed metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1046,8 +1046,8 @@
       "name": "Europol · Newsroom",
       "url": "https://www.europol.europa.eu/cms/api/rss/news",
       "status": "fresh",
-      "checkedAt": "2026-12-07T21:44:42.144Z",
-      "lastSuccessAt": "2026-12-07T21:44:42.144Z",
+      "checkedAt": "2026-12-07T22:05:25.737Z",
+      "lastSuccessAt": "2026-12-07T22:05:25.737Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 180,
       "rights": "Public European Union agency feed metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1058,8 +1058,8 @@
       "name": "U.S. Treasury · Press releases",
       "url": "https://home.treasury.gov/news/press-releases",
       "status": "fresh",
-      "checkedAt": "2026-12-07T21:44:42.144Z",
-      "lastSuccessAt": "2026-12-07T21:44:42.144Z",
+      "checkedAt": "2026-12-07T22:05:25.737Z",
+      "lastSuccessAt": "2026-12-07T22:05:25.737Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 240,
       "rights": "Public U.S. government release metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1070,8 +1070,8 @@
       "name": "Palimpsest · newswire publication-rights receipt",
       "url": "https://www.palimpsest.info/readings/newswire-latest.json",
       "status": "restricted",
-      "checkedAt": "2026-12-07T21:44:42.144Z",
-      "lastSuccessAt": "2026-12-07T21:44:42.144Z",
+      "checkedAt": "2026-12-07T22:05:25.737Z",
+      "lastSuccessAt": "2026-12-07T22:05:25.737Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
       "rights": "Receipt only. Source content remains suppressed whenever Palimpsest publication_allowed is false.",
@@ -1082,7 +1082,7 @@
       "name": "Seiche · global money-market context",
       "url": "https://api.seiche.info/api/v2/money-markets",
       "status": "stale",
-      "checkedAt": "2026-12-07T21:44:42.144Z",
+      "checkedAt": "2026-12-07T22:05:25.737Z",
       "lastSuccessAt": "2026-10-06T07:01:59.134Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
@@ -1094,12 +1094,12 @@
       "name": "Seiche · capital-market context",
       "url": "https://api.seiche.info/api/v2/world-markets?section=capital_markets",
       "status": "fresh",
-      "checkedAt": "2026-12-07T21:44:42.144Z",
-      "lastSuccessAt": "2026-12-07T21:44:42.144Z",
+      "checkedAt": "2026-12-07T22:05:25.737Z",
+      "lastSuccessAt": "2026-12-07T22:05:25.737Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
       "rights": "Read-only economic context receipt. Values never become NarcoScope illicit-market facts or person-level inferences.",
-      "detail": "seiche.world-markets.v1 · generated 2026-12-07T21:37:17.000Z"
+      "detail": "seiche.world-markets.v1 · generated 2026-12-07T21:52:43.000Z"
     }
   ],
   "caveats": [
