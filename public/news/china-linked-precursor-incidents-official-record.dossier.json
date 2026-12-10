@@ -732,22 +732,28 @@
         "date": "2026-12-09",
         "summary": "Deterministic source refresh; evidence, qualification and publication receipts were recomputed.",
         "revisionHash": "ddcb746dd8c3188cd31e583a89264c5ad9e575772400d8dd7c89ff41dcf8fe74"
+      },
+      {
+        "eventType": "data_refresh",
+        "date": "2026-12-10",
+        "summary": "Deterministic source refresh; evidence, qualification and publication receipts were recomputed.",
+        "revisionHash": "87788c99471b3e21c63da13b94b7fca42d069e336122df32c6a45d0e5336840b"
       }
     ]
   },
   "promotion": {
     "fromContentClass": "machine_brief",
     "machineBriefUrl": "/news/china-linked-precursor-incidents-official-record.machine-brief.json",
-    "machineBriefContentHash": "202e886c915464701f426a006aa8e94ad2662bcad4e892200d4f362e4ec28e25",
+    "machineBriefContentHash": "119f6d179abac97369f6955c29aad69f947a2f9ec165d71bd47ec1c507056d7a",
     "requiredGate": "automated-evidence-analysis-gate.v1"
   },
   "title": "What the 2025 INCB precursor report says about China-linked incidents—and what it does not prove",
   "dek": "Nine reported incidents, nearly five tonnes, and one crucial missing join: the official record identifies an origin, but it does not establish a causal chain to US deaths or measure lawful industrial trade.",
   "byline": "NarcoScope automated evidence desk",
   "publishedAt": "2026-08-12T00:00:00.000Z",
-  "updatedAt": "2026-12-09T00:00:00.000Z",
-  "dataAsOf": "2026-12-09",
-  "revisionHash": "ddcb746dd8c3188cd31e583a89264c5ad9e575772400d8dd7c89ff41dcf8fe74",
+  "updatedAt": "2026-12-10T00:00:00.000Z",
+  "dataAsOf": "2026-12-10",
+  "revisionHash": "87788c99471b3e21c63da13b94b7fca42d069e336122df32c6a45d0e5336840b",
   "keyFigures": [
     {
       "id": "china-eu-upper-bound-mass",
@@ -2686,7 +2692,7 @@
     },
     "editorialCompleteness": {
       "correctionsStatus": "none_recorded",
-      "updateHistoryEventCount": 117,
+      "updateHistoryEventCount": 118,
       "initialPublicationRecorded": true,
       "rightToReplyStatus": "not_required",
       "outreachPerformed": false,
@@ -2708,12 +2714,12 @@
     },
     "deterministicHashes": {
       "algorithm": "sha256",
-      "revisionHash": "ddcb746dd8c3188cd31e583a89264c5ad9e575772400d8dd7c89ff41dcf8fe74",
-      "machineBriefContentHash": "202e886c915464701f426a006aa8e94ad2662bcad4e892200d4f362e4ec28e25",
+      "revisionHash": "87788c99471b3e21c63da13b94b7fca42d069e336122df32c6a45d0e5336840b",
+      "machineBriefContentHash": "119f6d179abac97369f6955c29aad69f947a2f9ec165d71bd47ec1c507056d7a",
       "dossierContentHashScope": "canonical JSON of the dossier including this receipt and excluding the top-level contentHash field"
     },
     "failures": [],
     "passed": true
   },
-  "contentHash": "8d707451bc2e8eb721b3ffe39173b0f1cc3976fff94526f6e2555e8af506e42a"
+  "contentHash": "4e6f1ba8b251f9b3f2886da2b775fffae112b1e5fbf003b8205f8d8820ff9963"
 }
