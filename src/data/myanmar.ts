@@ -2,20 +2,27 @@
 // MYANMAR FOCUS — sub-national (Golden Triangle) granularity
 // =============================================================================
 //
-// DATA PROVENANCE — per dataset, deliberately mixed and labelled:
-//   • MM_REGION_RECORDS.opiumHa — OFFICIAL. UNODC Myanmar Opium Survey 2025,
+// DATA PROVENANCE, per dataset. Real data only: a value ships when an
+// official source publishes it with a date; otherwise it is withheld, the
+// reason is declared in MM_WITHHELD_INPUTS, and every score that depends on
+// it is withheld too (src/lib/intelligence.ts). Nothing is filled.
+//   • MM_REGION_RECORDS.opiumHa: OFFICIAL. UNODC Myanmar Opium Survey 2025,
 //     Table 1 (areas under opium poppy cultivation, hectares, 2024 + 2025):
 //     https://www.unodc.org/documents/crop-monitoring/Myanmar/Myanmar_Opium_Survey_2025.pdf
-//   • MM_REGION_RECORDS.methIndex — CONSTRUCTED 0-100 relative indicator
-//     shaped to UNODC synthetic-drugs reporting; replace when a regional
-//     seizure-derived index is ingested.
-//   • MM_CONFLICT_EVENTS — OFFICIAL. ACLED aggregated data (week × Admin1
+//     The Wa Self-Administered Division is not reported separately, so it has
+//     no record (withheld, never 0).
+//   • MM_REGION_RECORDS.methIndex: WITHHELD (null). No official source
+//     publishes a synthetic-drug activity figure by Myanmar region. The
+//     constructed 0 to 100 index that stood here was removed on 13 Dec 2026.
+//   • MM_CONFLICT_EVENTS: OFFICIAL. ACLED aggregated data (week × Admin1
 //     event/fatality counts), converted at region-year grain by
-//     scripts/convert/acled-to-mm-conflict.mjs. Named-actor records (ICG)
-//     carry the actor-network signal until event-grain ACLED access.
-//   • MM_FLOW_RECORDS / MM_PRECURSOR_FLOWS — ILLUSTRATIVE samples in the
-//     shape of INCB/UNODC reporting, pending INCB Precursors annex and UNODC
-//     IDS ingestion (see scripts/pipeline/sources.json).
+//     scripts/convert/acled-to-mm-conflict.mjs. Two International Crisis
+//     Group rows carried analyst-assigned intensities (ICG publishes none);
+//     they were removed on 13 Dec 2026.
+//   • MM_FLOW_RECORDS / MM_PRECURSOR_FLOWS: WITHHELD (empty). No official
+//     source publishes seizure volumes by region and border corridor town, or
+//     precursor inflows by region. The illustrative rows that stood here were
+//     removed on 13 Dec 2026. A reader can still load a sourced CSV.
 //
 // ETHICAL GRAIN: Region = administrative unit; border = named corridor TOWN that
 // appears in published reports. NO lab sites, GPS points, routes, or chemistry.
@@ -27,6 +34,8 @@ import type {
   MmNode,
   MmPrecursorFlowRecord,
   MmRegionRecord,
+  MmScoreInput,
+  MmWithheldInput,
 } from '../types'
 
 export const MM_REGIONS: MmNode[] = [
@@ -69,66 +78,33 @@ export const MM_REGION_ADJACENCY: Record<string, string[]> = {
   kayah: ['shan_south'],
 }
 
-// opiumHa — OFFICIAL: UNODC Myanmar Opium Survey 2025, Table 1 (rounded ha).
+// opiumHa: OFFICIAL. UNODC Myanmar Opium Survey 2025, Table 1 (rounded ha).
 //   2024: South Shan 20,600 · East Shan 9,090 · North Shan 10,100 ·
 //         Kachin 4,140 · Kayah 521   (national 45,200)
 //   2025: South Shan 23,200 · East Shan 12,000 · North Shan 11,300 ·
 //         Kachin 4,250 · Kayah 628   (national 53,100; Chin 1,040 and
 //         northern Sagaing 552 fall outside this app's tracked regions)
-// The Wa Self-Administered Division is not separately surveyed (it sits
-// within the Shan sub-region figures) and UWSA-run areas have been largely
-// poppy-free since the 2005 ban — Wa's relevance here is synthetic drugs,
-// hence opiumHa 0 with a high methIndex.
-// methIndex — CONSTRUCTED relative indicator (see header).
+// The Wa Self-Administered Division is not reported separately (it sits
+// within the Shan sub-region figures), so it has no record here: its
+// cultivation is withheld, never shown as 0.
+// methIndex: WITHHELD (null) for every region; see the header.
 export const MM_REGION_RECORDS: MmRegionRecord[] = [
-  { region: 'shan_south', year: 2024, opiumHa: 20600, methIndex: 60 },
-  { region: 'shan_south', year: 2025, opiumHa: 23200, methIndex: 65 },
-  { region: 'shan_east',  year: 2024, opiumHa: 9090,  methIndex: 90 },
-  { region: 'shan_east',  year: 2025, opiumHa: 12000, methIndex: 95 },
-  { region: 'shan_north', year: 2024, opiumHa: 10100, methIndex: 80 },
-  { region: 'shan_north', year: 2025, opiumHa: 11300, methIndex: 85 },
-  { region: 'wa',         year: 2024, opiumHa: 0,     methIndex: 95 },
-  { region: 'wa',         year: 2025, opiumHa: 0,     methIndex: 98 },
-  { region: 'kachin',     year: 2024, opiumHa: 4140,  methIndex: 30 },
-  { region: 'kachin',     year: 2025, opiumHa: 4250,  methIndex: 35 },
-  { region: 'kayah',      year: 2024, opiumHa: 521,   methIndex: 20 },
-  { region: 'kayah',      year: 2025, opiumHa: 628,   methIndex: 25 },
+  { region: 'shan_south', year: 2024, opiumHa: 20600, methIndex: null },
+  { region: 'shan_south', year: 2025, opiumHa: 23200, methIndex: null },
+  { region: 'shan_east',  year: 2024, opiumHa: 9090,  methIndex: null },
+  { region: 'shan_east',  year: 2025, opiumHa: 12000, methIndex: null },
+  { region: 'shan_north', year: 2024, opiumHa: 10100, methIndex: null },
+  { region: 'shan_north', year: 2025, opiumHa: 11300, methIndex: null },
+  { region: 'kachin',     year: 2024, opiumHa: 4140,  methIndex: null },
+  { region: 'kachin',     year: 2025, opiumHa: 4250,  methIndex: null },
+  { region: 'kayah',      year: 2024, opiumHa: 521,   methIndex: null },
+  { region: 'kayah',      year: 2025, opiumHa: 628,   methIndex: null },
 ]
 
 // Cross-border corridors: source region → border town → out of country.
-// ILLUSTRATIVE seizure volumes in the shape of public enforcement reporting,
-// dated to the current evidence window pending official corridor data
-// (UNODC IDS / Mekong seizure reporting — see scripts/pipeline/sources.json).
-export const MM_FLOW_RECORDS: MmFlowRecord[] = [
-  {
-    from: 'shan_north', to: 'muse', year: 2024, quantityKg: 2400, drug: 'Methamphetamine',
-    sourceName: 'UNODC Mekong seizure reporting', sourceUrl: 'https://www.unodc.org/roseap/en/what-we-do/toc/synthetic-drugs.html',
-  },
-  {
-    from: 'shan_north', to: 'muse', year: 2025, quantityKg: 4100, drug: 'Methamphetamine',
-    sourceName: 'UNODC Mekong seizure reporting', sourceUrl: 'https://www.unodc.org/roseap/en/what-we-do/toc/synthetic-drugs.html',
-  },
-  {
-    from: 'wa', to: 'mekong', year: 2025, quantityKg: 6800, drug: 'Methamphetamine',
-    sourceName: 'UNODC Mekong seizure reporting', sourceUrl: 'https://www.unodc.org/roseap/en/what-we-do/toc/synthetic-drugs.html',
-  },
-  {
-    from: 'shan_east', to: 'tachileik', year: 2024, quantityKg: 3000, drug: 'Methamphetamine',
-    sourceName: 'Thailand ONCB public reporting', sourceUrl: 'https://www.oncb.go.th/',
-  },
-  {
-    from: 'shan_east', to: 'tachileik', year: 2025, quantityKg: 5200, drug: 'Methamphetamine',
-    sourceName: 'Thailand ONCB public reporting', sourceUrl: 'https://www.oncb.go.th/',
-  },
-  {
-    from: 'shan_south', to: 'tachileik', year: 2025, quantityKg: 1800, drug: 'Methamphetamine',
-    sourceName: 'Thailand ONCB public reporting', sourceUrl: 'https://www.oncb.go.th/',
-  },
-  {
-    from: 'kachin', to: 'kachin_in', year: 2025, quantityKg: 700, drug: 'Heroin',
-    sourceName: 'Indian NCB public reporting', sourceUrl: 'https://narcoticsindia.nic.in/',
-  },
-]
+// WITHHELD: no official source publishes seizure volumes at this grain. The
+// array stays so a reader can load a sourced CSV through the DataLoader.
+export const MM_FLOW_RECORDS: MmFlowRecord[] = []
 
 // OFFICIAL: aggregated from the ACLED "Aggregated data on Asia-Pacific" file
 // (week x Admin1 event/fatality counts; file: Asia-Pacific_aggregated_data_
@@ -173,49 +149,51 @@ export const MM_CONFLICT_EVENTS: MmConflictEventRecord[] = [
   { region: 'shan_south', year: 2025, actor: 'Armed-conflict events (ACLED aggregated)', actorType: 'unknown', eventType: 'clash', intensity: 92, ...ACLED_AGG },
   { region: 'shan_south', year: 2025, actor: 'Armed-conflict events (ACLED aggregated)', actorType: 'unknown', eventType: 'airstrike', intensity: 74, ...ACLED_AGG },
   { region: 'shan_south', year: 2025, actor: 'Armed-conflict events (ACLED aggregated)', actorType: 'unknown', eventType: 'territorial_control', intensity: 66, ...ACLED_AGG },
-  // Publicly reported UWSA territorial control: the Wa Self-Administered
-  // Division proper, plus reported UWSA-administered/influence pockets in
-  // southern Shan (e.g. Mong Hsat/Mongton townships). The same named actor in
-  // two NON-adjacent regions is what the actor-network watch exists to catch.
-  {
-    region: 'wa', year: 2025, actor: 'United Wa State Army-administered area', actorType: 'eao',
-    eventType: 'territorial_control', intensity: 62,
-    sourceName: 'International Crisis Group', sourceUrl: 'https://www.crisisgroup.org/asia/south-east-asia/myanmar',
-  },
-  {
-    region: 'shan_south', year: 2025, actor: 'United Wa State Army-administered area', actorType: 'eao',
-    eventType: 'territorial_control', intensity: 40,
-    sourceName: 'International Crisis Group', sourceUrl: 'https://www.crisisgroup.org/asia/south-east-asia/myanmar',
-  },
+  // No International Crisis Group rows: ICG reports UWSA administration in the
+  // Wa Self-Administered Division and pockets of southern Shan, but publishes
+  // no intensity figure, and the 62 and 40 that stood here were assigned by
+  // hand. Wa conflict pressure is withheld (MM_WITHHELD_INPUTS).
 ]
 
-// Inbound precursor corridors feeding Myanmar production regions. These are
-// country/province-level seizure/reporting records; they deliberately exclude
-// recipes, conversion ratios, lab sites, or operational route detail.
-// ILLUSTRATIVE pending INCB Precursors annex ingestion.
-export const MM_PRECURSOR_FLOWS: MmPrecursorFlowRecord[] = [
+// Inbound precursor corridors feeding Myanmar production regions.
+// WITHHELD: INCB and UNODC report precursor incidents by country, not inflows
+// by Myanmar region; the country incident rows live in FLOW_RECORDS
+// (src/data/flows.ts). A reader can still load a sourced CSV.
+export const MM_PRECURSOR_FLOWS: MmPrecursorFlowRecord[] = []
+
+/** Reader-facing names for the inputs a Myanmar score can depend on. */
+export const MM_SCORE_INPUT_LABELS: Record<MmScoreInput, string> = {
+  opiumCultivation: 'Opium poppy cultivation',
+  syntheticActivity: 'Synthetic-drug activity index',
+  conflictEvents: 'Conflict pressure',
+  precursorInflows: 'Inbound precursor flows',
+  outboundSeizures: 'Outbound seizure corridors',
+}
+
+// Every Myanmar input with no official published figure at the grain shown.
+// Each reason is shown to readers wherever the value would have appeared, and
+// any score that depends on a withheld input is withheld with it.
+export const MM_WITHHELD_INPUTS: MmWithheldInput[] = [
   {
-    originCountry: 'China', transitCountry: null, to: 'shan_north', year: 2025,
-    precursor: 'meth_pre_precursors', quantityKg: 4200,
-    sourceName: 'INCB Precursors report', sourceUrl: 'https://www.incb.org/incb/en/precursors/',
-    confidence: 'reported',
+    input: 'outboundSeizures',
+    reason: 'No official source on file publishes drug seizure volumes by Myanmar region and border corridor town, so no corridor volume is shown.',
   },
   {
-    originCountry: 'China', transitCountry: 'Laos', to: 'wa', year: 2025,
-    precursor: 'meth_precursors', quantityKg: 3600,
-    sourceName: 'UNODC Synthetic Drugs in East and Southeast Asia', sourceUrl: 'https://www.unodc.org/roseap/en/what-we-do/toc/synthetic-drugs.html',
-    confidence: 'estimated',
+    input: 'precursorInflows',
+    reason: 'INCB and UNODC report precursor incidents by country, not inflows to Myanmar regions, so no regional inflow volume is shown. The country incident rows are on the Flows tab.',
   },
   {
-    originCountry: 'India', transitCountry: null, to: 'kachin', year: 2025,
-    precursor: 'heroin_precursors', quantityKg: 900,
-    sourceName: 'INCB Precursors report', sourceUrl: 'https://www.incb.org/incb/en/precursors/',
-    confidence: 'reported',
+    input: 'syntheticActivity',
+    reason: 'No official source publishes a synthetic-drug activity figure by Myanmar region, so no activity index is shown.',
   },
   {
-    originCountry: 'Thailand', transitCountry: null, to: 'shan_east', year: 2025,
-    precursor: 'meth_precursors', quantityKg: 1700,
-    sourceName: 'UNODC Mekong seizure reporting', sourceUrl: 'https://www.unodc.org/roseap/en/what-we-do/toc/synthetic-drugs.html',
-    confidence: 'reported',
+    input: 'opiumCultivation',
+    region: 'wa',
+    reason: 'The UNODC Myanmar Opium Survey 2025 does not report the Wa Self-Administered Division separately; its area sits within the Shan figures.',
+  },
+  {
+    input: 'conflictEvents',
+    region: 'wa',
+    reason: 'The ACLED aggregated file used here has no separate row for the Wa Self-Administered Division, and International Crisis Group reporting on UWSA administration there publishes no intensity figure.',
   },
 ]

@@ -8,8 +8,9 @@
 //     exact PDF, document hash, retrieval time, paragraph and physical/printed
 //     page locator. Approximate values and bounds remain machine-readable and
 //     must never be silently added as exact quantities.
-//   • PRECURSOR_PRICE_RECORDS — ILLUSTRATIVE. INCB does not publish precursor
-//     prices; pending a citable source, these remain labelled samples.
+//   • PRECURSOR_PRICE_RECORDS: WITHHELD (empty). INCB does not publish
+//     precursor prices and no other dated, citable source is on file. The
+//     eight illustrative prices that stood here were removed on 13 Dec 2026.
 //
 // ETHICAL GRAIN (hard rule): LOGISTICS ONLY — what chemical class, end-drug,
 // INCB scheduling, how much seized, and the country-to-country corridor. NO
@@ -149,20 +150,14 @@ export const FLOW_CONTEXT_RECORDS: FlowContextRecord[] = [
   },
 ]
 
-// Precursor PRICES — aggregate, country + year, USD per kilogram. A spiking
-// precursor price is a leading indicator of enforcement pressure on the chain.
-// ILLUSTRATIVE: INCB publishes no precursor price series; labelled pending a
-// citable source.
-export const PRECURSOR_PRICE_RECORDS: PrecursorPriceRecord[] = [
-  { precursor: 'fentanyl_precursors', country: 'China', iso3: 'CHN', region: 'Asia', year: 2020, priceUsdPerKg: 2500 },
-  { precursor: 'fentanyl_precursors', country: 'China', iso3: 'CHN', region: 'Asia', year: 2022, priceUsdPerKg: 4200 },
-  { precursor: 'fentanyl_precursors', country: 'Mexico', iso3: 'MEX', region: 'Americas', year: 2022, priceUsdPerKg: 9000 },
-  { precursor: 'meth_precursors', country: 'China', iso3: 'CHN', region: 'Asia', year: 2021, priceUsdPerKg: 1200 },
-  { precursor: 'meth_pre_precursors', country: 'China', iso3: 'CHN', region: 'Asia', year: 2022, priceUsdPerKg: 600 },
-  { precursor: 'meth_precursors', country: 'Mexico', iso3: 'MEX', region: 'Americas', year: 2021, priceUsdPerKg: 3800 },
-  { precursor: 'heroin_precursors', country: 'India', iso3: 'IND', region: 'Asia', year: 2021, priceUsdPerKg: 950 },
-  { precursor: 'heroin_precursors', country: 'Afghanistan', iso3: 'AFG', region: 'Asia', year: 2021, priceUsdPerKg: 1500 },
-]
+// Precursor PRICES: aggregate, country + year, USD per kilogram.
+// WITHHELD: INCB publishes no precursor price series and no other dated,
+// citable source is on file, so none ships. The array stays so a reader can
+// load a sourced CSV through the DataLoader; the reason below is shown until then.
+export const PRECURSOR_PRICE_RECORDS: PrecursorPriceRecord[] = []
+
+export const PRECURSOR_PRICE_WITHHELD_REASON =
+  'INCB publishes no precursor price series and no other dated, citable source is on file, so no precursor price is shown.'
 
 // Approximate lat/lng centroids for the map view. 'European Union' is a
 // display anchor (Brussels) for corridors INCB reports at EU grain.

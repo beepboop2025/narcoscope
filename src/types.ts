@@ -194,8 +194,31 @@ export interface MmRegionRecord {
   region: string
   year: number
   opiumHa: number
-  /** Relative 0–100 synthetic-drug activity indicator (constructed, not a volume). */
-  methIndex: number
+  /**
+   * Relative 0 to 100 synthetic-drug activity indicator (constructed, not a
+   * volume). null when no official published figure exists: the value is
+   * withheld, and any score that depends on it is withheld too.
+   */
+  methIndex: number | null
+}
+
+/**
+ * The Myanmar inputs a composite score can depend on. A withheld input has no
+ * official published figure at the grain shown, so it is never filled.
+ */
+export type MmScoreInput =
+  | 'opiumCultivation'
+  | 'syntheticActivity'
+  | 'conflictEvents'
+  | 'precursorInflows'
+  | 'outboundSeizures'
+
+/** A declaration that an input is withheld, for every region or for one region, with the reason shown to readers. */
+export interface MmWithheldInput {
+  input: MmScoreInput
+  /** Region id the declaration covers; omitted means every region. */
+  region?: string
+  reason: string
 }
 
 export interface MmFlowRecord {
@@ -472,6 +495,10 @@ export interface DataState {
   mmFlowRecords: MmFlowRecord[]
   mmConflictEvents: MmConflictEventRecord[]
   mmPrecursorFlows: MmPrecursorFlowRecord[]
+  /** Myanmar inputs with no official published figure; cleared per input when the reader loads that dataset. */
+  mmWithheldInputs: MmWithheldInput[]
+  /** Why no precursor price is shown; null once the reader loads a precursor price CSV. */
+  precursorPriceWithheldReason: string | null
 }
 
 /** CSV strings keyed by dataset; any subset may be provided to loadData(). */

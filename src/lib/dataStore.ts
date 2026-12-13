@@ -1,13 +1,16 @@
 // =============================================================================
 // RUNTIME DATA STORE
 // =============================================================================
-// Holds the datasets the UI renders. Starts on bundled sample data; loadData()
-// runs the ingest parsers and swaps in real data, then notifies subscribers.
+// Holds the datasets the UI renders. Starts on the bundled official extracts,
+// with every input that has no official published figure declared withheld
+// (mmWithheldInputs, precursorPriceWithheldReason) rather than filled.
+// loadData() runs the ingest parsers and swaps in a reader's own CSVs, clearing
+// a withheld declaration only for the dataset the reader loaded.
 // External-mutable state + useSyncExternalStore = tear-free updates, no Context.
 
 import { useSyncExternalStore } from 'react'
 import { PRICE_RECORDS } from '../data/prices'
-import { FLOW_RECORDS, PRECURSOR_PRICE_RECORDS } from '../data/flows'
+import { FLOW_RECORDS, PRECURSOR_PRICE_RECORDS, PRECURSOR_PRICE_WITHHELD_REASON } from '../data/flows'
 import {
   MM_BORDER_NODES,
   MM_CONFLICT_EVENTS,
@@ -15,12 +18,21 @@ import {
   MM_PRECURSOR_FLOWS,
   MM_REGIONS,
   MM_REGION_RECORDS,
+  MM_WITHHELD_INPUTS,
 } from '../data/myanmar'
 import * as ingest from './ingest'
-import type { DataState, LoadBundle, LoadReport, MmNode } from '../types'
+import type { DataState, LoadBundle, LoadReport, MmNode, MmScoreInput } from '../types'
 
-/** Dataset keys (everything in DataState except the isSample flag). */
-type RecordKey = Exclude<keyof DataState, 'isSample'>
+/** Dataset keys (everything in DataState except the flags and withheld declarations). */
+type RecordKey = Exclude<keyof DataState, 'isSample' | 'mmWithheldInputs' | 'precursorPriceWithheldReason'>
+
+/** Loading one of these datasets replaces the withheld inputs it supplies. */
+const SUPPLIES: Partial<Record<RecordKey, MmScoreInput[]>> = {
+  mmRegionRecords: ['opiumCultivation', 'syntheticActivity'],
+  mmConflictEvents: ['conflictEvents'],
+  mmPrecursorFlows: ['precursorInflows'],
+  mmFlowRecords: ['outboundSeizures'],
+}
 
 let state: DataState = {
   isSample: true,
@@ -45,6 +57,8 @@ let state: DataState = {
   mmFlowRecords: MM_FLOW_RECORDS,
   mmConflictEvents: MM_CONFLICT_EVENTS,
   mmPrecursorFlows: MM_PRECURSOR_FLOWS,
+  mmWithheldInputs: MM_WITHHELD_INPUTS,
+  precursorPriceWithheldReason: PRECURSOR_PRICE_WITHHELD_REASON,
 }
 
 const listeners = new Set<() => void>()
@@ -64,8 +78,9 @@ type Parser = (csv: string, extra?: unknown) => unknown
 const parsers = ingest as unknown as Record<string, Parser | undefined>
 
 /**
- * Ingest real CSV exports and swap them in for the sample data.
+ * Ingest real CSV exports and swap them in for the bundled data.
  * Omitted bundle keys keep their current data. Nothing changes if a parser throws.
+ * A withheld declaration is cleared only for a dataset that actually loaded.
  */
 export function loadData(bundle: LoadBundle = {}): LoadReport {
   const report: LoadReport = { ok: true, loaded: {}, warnings: [], errors: [] }
@@ -108,6 +123,15 @@ export function loadData(bundle: LoadBundle = {}): LoadReport {
   apply('mmFlowRecords', 'parseMyanmarFlows', bundle.mmFlows, knownIds)
   apply('mmConflictEvents', 'parseMyanmarConflictEvents', bundle.mmConflictEvents, knownIds)
   apply('mmPrecursorFlows', 'parseMyanmarPrecursorFlows', bundle.mmPrecursorFlows, knownIds)
+
+  // Only a dataset that delivered rows replaces a withheld input: a CSV whose
+  // every row was rejected must not turn "withheld" into an empty, zero-valued input.
+  const delivered = (Object.keys(report.loaded) as RecordKey[]).filter((key) => (report.loaded[key] ?? 0) > 0)
+  const supplied = new Set<MmScoreInput>(delivered.flatMap((key) => SUPPLIES[key] ?? []))
+  if (supplied.size > 0) {
+    next.mmWithheldInputs = next.mmWithheldInputs.filter((w) => !supplied.has(w.input))
+  }
+  if (delivered.includes('precursorPriceRecords')) next.precursorPriceWithheldReason = null
 
   report.ok = report.errors.length === 0
   if (Object.keys(report.loaded).length > 0) {

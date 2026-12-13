@@ -204,7 +204,7 @@ export default function App() {
           <details className="local-data-import"><summary>Import your own research data</summary><DataLoader /></details>
           <p className="disclaimer tk-degraded">
             {isSample
-              ? 'WDR price and seizure measurements are withheld pending publication permission; source metadata remains discoverable. Separate evidence: overdose mortality (CDC NCHS VSRR, provisional), sanctions designations (US Treasury OFAC SDN), Myanmar opium cultivation (UNODC Myanmar Opium Survey 2025), Myanmar conflict pressure (Data: ACLED), and precursor trafficking corridors (INCB Precursors Report 2025). Still illustrative: Myanmar region-level flow volumes and precursor prices. '
+              ? 'WDR price and seizure measurements are withheld pending publication permission; source metadata remains discoverable. Separate evidence: overdose mortality (CDC NCHS VSRR, provisional), sanctions designations (US Treasury OFAC SDN), Myanmar opium cultivation (UNODC Myanmar Opium Survey 2025), Myanmar conflict pressure (Data: ACLED), and precursor trafficking corridors (INCB Precursors Report 2025). Figures are official aggregate records shown with their source and date; where none is published, the field says unavailable. '
               : 'Showing loaded data — verify against the cited official sources. '}
             This tool reports aggregate, published statistics (country and, for focus
             regions, province level) for awareness and research. It does not provide
