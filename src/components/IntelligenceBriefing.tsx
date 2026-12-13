@@ -1,12 +1,13 @@
 import { useMemo } from 'react'
-import { MM_REGION_ADJACENCY } from '../data/myanmar'
+import { MM_REGION_ADJACENCY, MM_SCORE_INPUT_LABELS } from '../data/myanmar'
 import { useData } from '../lib/dataStore'
 import { chokepointsToCsv, downloadCsv, evidenceLedgerToCsv, riskProfilesToCsv } from '../lib/exportBriefing'
 import { buildMyanmarIntelligenceBriefing } from '../lib/intelligence'
 import { sourceFamilyLabel } from '../lib/sourceReliability'
 import DataTableViewport from './DataTableViewport'
 
-const riskClass = (score: number): string => {
+const riskClass = (score: number | null): string => {
+  if (score === null) return 'withheld'
   if (score >= 75) return 'critical'
   if (score >= 55) return 'elevated'
   return 'watch'
@@ -23,7 +24,12 @@ const trajectoryIcon: Record<string, string> = {
   falling: '▼',
   stable: '▬',
   'insufficient-data': '·',
+  withheld: '·',
 }
+
+/** A withheld value reads as unavailable; it is never shown as 0. */
+const shown = (value: number | null | undefined): string =>
+  value === null || value === undefined ? 'Unavailable' : String(value)
 
 const trajectoryLabel = (
   trajectory: string,
@@ -31,6 +37,7 @@ const trajectoryLabel = (
   baselineYear: number | null,
 ): string => {
   if (trajectory === 'insufficient-data') return 'No prior-year data'
+  if (trajectory === 'withheld') return 'An input has no official published figure'
   const pct = changePct !== null ? `${changePct >= 0 ? '+' : ''}${Math.round(changePct * 100)}%` : '—'
   return `${pct} vs ${baselineYear}`
 }
@@ -77,6 +84,7 @@ export default function IntelligenceBriefing() {
     mmConflictEvents,
     mmPrecursorFlows,
     mmFlowRecords,
+    mmWithheldInputs,
   } = useData()
 
   const latestYear = useMemo(
@@ -99,9 +107,12 @@ export default function IntelligenceBriefing() {
       outflows: mmFlowRecords,
       regionAdjacency: MM_REGION_ADJACENCY,
       borderNodes: mmBorderNodes,
+      withheldInputs: mmWithheldInputs,
     }),
-    [latestYear, mmRegions, mmBorderNodes, mmRegionRecords, mmConflictEvents, mmPrecursorFlows, mmFlowRecords],
+    [latestYear, mmRegions, mmBorderNodes, mmRegionRecords, mmConflictEvents, mmPrecursorFlows, mmFlowRecords, mmWithheldInputs],
   )
+  const regionLabel = (id: string): string =>
+    [...mmRegions, ...mmBorderNodes].find((n) => n.id === id)?.label ?? id
 
   const top = briefing.profiles[0]
 
@@ -112,11 +123,30 @@ export default function IntelligenceBriefing() {
         event-knowledge-graph and source-reliability research. It combines public
         conflict events, precursor inflows, Myanmar region stats, and outbound
         seizure corridors into auditable risk profiles — no black-box claims.
+        Where an input has no official published figure, the score and every
+        signal derived from it read as unavailable, with the reason.
       </p>
+
+      {briefing.withheldInputs.length > 0 && (
+        <div className="withheld-inputs">
+          <h3>Unavailable inputs</h3>
+          <ul>
+            {briefing.withheldInputs.map((w) => (
+              <li key={`${w.input}-${w.region ?? 'all'}`}>
+                <strong>
+                  {MM_SCORE_INPUT_LABELS[w.input]}
+                  {w.region ? ` (${regionLabel(w.region)})` : ''}:
+                </strong>{' '}
+                {w.reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="stat-band">
         <div className="stat">
-          <span className="stat-value">{top?.riskScore ?? 0}</span>
+          <span className="stat-value">{shown(top?.riskScore)}</span>
           <span className="stat-label">Highest regional risk score</span>
         </div>
         <div className="stat">
@@ -136,23 +166,23 @@ export default function IntelligenceBriefing() {
           <span className="stat-label">Regions with cross-source conflicts</span>
         </div>
         <div className="stat">
-          <span className="stat-value">{briefing.enterpriseReadiness.risingRegions}</span>
+          <span className="stat-value">{shown(briefing.enterpriseReadiness.risingRegions)}</span>
           <span className="stat-label">Regions trending upward</span>
         </div>
         <div className="stat">
-          <span className="stat-value">{briefing.enterpriseReadiness.spilloverWatchRegions}</span>
+          <span className="stat-value">{shown(briefing.enterpriseReadiness.spilloverWatchRegions)}</span>
           <span className="stat-label">Regions on spillover watch</span>
         </div>
         <div className="stat">
-          <span className="stat-value">{briefing.enterpriseReadiness.actorNetworkWatchRegions}</span>
+          <span className="stat-value">{shown(briefing.enterpriseReadiness.actorNetworkWatchRegions)}</span>
           <span className="stat-label">Regions on actor-network watch</span>
         </div>
         <div className="stat">
-          <span className="stat-value">{briefing.enterpriseReadiness.compoundEarlyWarningRegions}</span>
+          <span className="stat-value">{shown(briefing.enterpriseReadiness.compoundEarlyWarningRegions)}</span>
           <span className="stat-label">Regions on compound early warning</span>
         </div>
         <div className="stat">
-          <span className="stat-value">{briefing.enterpriseReadiness.systemicChokepointCount}</span>
+          <span className="stat-value">{shown(briefing.enterpriseReadiness.systemicChokepointCount)}</span>
           <span className="stat-label">Systemic outbound chokepoints</span>
         </div>
         <div className="stat">
@@ -160,11 +190,11 @@ export default function IntelligenceBriefing() {
           <span className="stat-label">Regions with stale evidence (3+ yrs)</span>
         </div>
         <div className="stat">
-          <span className="stat-value">{briefing.enterpriseReadiness.concentratedCorridorRegions}</span>
+          <span className="stat-value">{shown(briefing.enterpriseReadiness.concentratedCorridorRegions)}</span>
           <span className="stat-label">Regions with concentrated precursor corridor</span>
         </div>
         <div className="stat">
-          <span className="stat-value">{briefing.enterpriseReadiness.concentratedOutflowCorridorRegions}</span>
+          <span className="stat-value">{shown(briefing.enterpriseReadiness.concentratedOutflowCorridorRegions)}</span>
           <span className="stat-label">Regions with concentrated outbound corridor</span>
         </div>
         <div className="stat">
@@ -172,7 +202,7 @@ export default function IntelligenceBriefing() {
           <span className="stat-label">Regions with duplicate source-name variants</span>
         </div>
         <div className="stat">
-          <span className="stat-value">{briefing.enterpriseReadiness.singleSourceFragileRegions}</span>
+          <span className="stat-value">{shown(briefing.enterpriseReadiness.singleSourceFragileRegions)}</span>
           <span className="stat-label">Regions single-source fragile</span>
         </div>
       </div>
@@ -208,11 +238,20 @@ export default function IntelligenceBriefing() {
           <article className={`risk-card ${riskClass(profile.riskScore)}`} key={profile.region}>
             <div className="risk-card-head">
               <h3>{profile.label}</h3>
-              <span>{profile.riskScore}</span>
+              <span>{shown(profile.riskScore)}</span>
             </div>
-            <div className="risk-bar" aria-label={`Risk ${profile.riskScore} of 100`}>
-              <i style={{ width: `${profile.riskScore}%` }} />
+            <div
+              className="risk-bar"
+              aria-label={profile.riskScore === null ? 'Risk score unavailable' : `Risk ${profile.riskScore} of 100`}
+            >
+              <i style={{ width: `${profile.riskScore ?? 0}%` }} />
             </div>
+            {profile.riskScore === null && (
+              <p className="withheld-note" title={profile.riskWithheldReasons.join(' ')}>
+                Risk score unavailable: it depends on an input with no official
+                published figure (listed above).
+              </p>
+            )}
             <p>
               Confidence {profile.confidenceScore}/100 from {profile.evidenceCount} evidence
               record(s) and {profile.sourceDiversity} source family/families
@@ -227,7 +266,10 @@ export default function IntelligenceBriefing() {
               className={`trajectory-tag trend-${profile.trajectory}`}
               title={trajectoryLabel(profile.trajectory, profile.trajectoryChangePct, profile.trajectoryBaselineYear)}
             >
-              {trajectoryIcon[profile.trajectory]} {profile.trajectory === 'insufficient-data' ? 'No trend data' : profile.trajectory}
+              {trajectoryIcon[profile.trajectory]}{' '}
+              {profile.trajectory === 'insufficient-data'
+                ? 'No trend data'
+                : profile.trajectory === 'withheld' ? 'Trend unavailable' : profile.trajectory}
               {' '}({trajectoryLabel(profile.trajectory, profile.trajectoryChangePct, profile.trajectoryBaselineYear)})
             </p>
             {profile.hasSourceConflict && (
@@ -269,7 +311,7 @@ export default function IntelligenceBriefing() {
             >
               {stalenessIcon[profile.evidenceStaleness]} {profile.evidenceStaleness === 'no-data' ? 'No dated evidence' : `Evidence: ${profile.evidenceStaleness}`}
             </p>
-            {profile.precursorCorridorTier !== 'insufficient-data' && (
+            {profile.precursorCorridorTier !== 'insufficient-data' && profile.precursorCorridorTier !== 'withheld' && (
               <p
                 className={`corridor-tag corridor-${profile.precursorCorridorTier}`}
                 title={corridorLabel(
@@ -282,7 +324,7 @@ export default function IntelligenceBriefing() {
                 {corridorIcon[profile.precursorCorridorTier]} Precursor corridor: {profile.precursorCorridorTier}
               </p>
             )}
-            {profile.outflowCorridorTier !== 'insufficient-data' && (
+            {profile.outflowCorridorTier !== 'insufficient-data' && profile.outflowCorridorTier !== 'withheld' && (
               <p
                 className={`corridor-tag corridor-${profile.outflowCorridorTier}`}
                 title={corridorLabel(
@@ -328,19 +370,26 @@ export default function IntelligenceBriefing() {
         <tbody>
           {briefing.profiles.map((p) => (
             <tr key={p.region}>
-              <td className={p.riskScore >= 70 ? 'hot' : ''}>{p.label}</td>
-              <td>{p.riskScore}</td>
+              <td className={(p.riskScore ?? 0) >= 70 ? 'hot' : ''}>{p.label}</td>
+              <td>{shown(p.riskScore)}</td>
               <td>{p.confidenceScore}</td>
-              <td>{p.conflictPressure}</td>
-              <td>{p.precursorPressure}</td>
-              <td>{p.outflowPressure}</td>
-              <td>{p.syntheticActivity}</td>
+              <td>{shown(p.conflictPressure)}</td>
+              <td>{shown(p.precursorPressure)}</td>
+              <td>{shown(p.outflowPressure)}</td>
+              <td>{shown(p.syntheticActivity)}</td>
               <td>{p.evidenceCount}</td>
             </tr>
           ))}
         </tbody>
         </table>
       </DataTableViewport>
+
+      {briefing.enterpriseReadiness.chokepointsWithheldReasons.length > 0 && (
+        <p className="note">
+          Outbound corridor chokepoints are unavailable:{' '}
+          {briefing.enterpriseReadiness.chokepointsWithheldReasons.join(' ')}
+        </p>
+      )}
 
       {briefing.enterpriseReadiness.chokepoints.length > 0 && (
         <>

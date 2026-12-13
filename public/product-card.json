@@ -22,7 +22,7 @@
   ],
   "proof": [
     "Every newsroom sentence and data row is citation-gated before publication.",
-    "Official, illustrative, stale, unavailable, and capability-only inputs stay visibly distinct.",
+    "Official, stale, unavailable, and capability-only inputs stay visibly distinct.",
     "Machine briefs, cited dossiers, JSON Feed, Atom, OpenAPI, and MCP resolve to the same published artifacts."
   ],
   "boundaries": [

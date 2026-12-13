@@ -52,7 +52,7 @@ function rampColor(t: number): string {
   return `rgb(${RAMP[RAMP.length - 1].join(',')})`
 }
 
-// Corridor legs of the (illustrative) precursor overlay: origin → transit → destination.
+// Corridor legs of the INCB precursor overlay: origin → transit → destination.
 function legsOf(rec: FlowRecord): [string, string][] {
   const stops = [rec.origin, rec.transit, rec.destination].filter((s): s is string => Boolean(s))
   const legs: [string, string][] = []

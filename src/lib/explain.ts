@@ -130,11 +130,20 @@ export function explainMyanmar(
 ): string | null {
   const parts: string[] = []
   if (regionRows && regionRows.length) {
-    const topMeth = [...regionRows].sort((a, b) => b.methIndex - a.methIndex)[0]
     const topOpium = [...regionRows].sort((a, b) => b.opiumHa - a.opiumHa)[0]
-    parts.push(
-      `In ${year}, synthetic-drug activity in the Golden Triangle peaks in ${labelOf(topMeth.region)}, while opium poppy concentrates in ${labelOf(topOpium.region)} (~${topOpium.opiumHa.toLocaleString()} hectares).`,
-    )
+    // A withheld activity index (null) is never ranked; without one, only the
+    // published cultivation figure is described.
+    const withActivity = regionRows.filter((r): r is MmRegionRecord & { methIndex: number } => r.methIndex !== null)
+    if (withActivity.length) {
+      const topMeth = [...withActivity].sort((a, b) => b.methIndex - a.methIndex)[0]
+      parts.push(
+        `In ${year}, synthetic-drug activity in the Golden Triangle peaks in ${labelOf(topMeth.region)}, while opium poppy concentrates in ${labelOf(topOpium.region)} (~${topOpium.opiumHa.toLocaleString()} hectares).`,
+      )
+    } else {
+      parts.push(
+        `In ${year}, opium poppy in the Golden Triangle concentrates in ${labelOf(topOpium.region)} (~${topOpium.opiumHa.toLocaleString()} hectares).`,
+      )
+    }
   }
   if (flows && flows.length) {
     const top = [...flows].sort((a, b) => b.quantityKg - a.quantityKg)[0]

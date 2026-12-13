@@ -26,7 +26,7 @@ export function formatFlowQuantity(record: FlowRecord): string {
 }
 
 export default function Flows() {
-  const { flowRecords, precursorPriceRecords } = useData()
+  const { flowRecords, precursorPriceRecords, precursorPriceWithheldReason } = useData()
   const [precursor, setPrecursor] = useState('all')
 
   const flows = useMemo(
@@ -79,8 +79,14 @@ export default function Flows() {
           <span className="stat-label">Tracked corridor records</span>
         </div>
         <div className="stat">
-          <span className="stat-value"><CountUp value={maxPrice} prefix="$" suffix=" /kg" /></span>
-          <span className="stat-label">Highest precursor price</span>
+          <span className="stat-value">
+            {prices.length
+              ? <CountUp value={maxPrice} prefix="$" suffix=" /kg" />
+              : 'Unavailable'}
+          </span>
+          <span className="stat-label">
+            {prices.length ? 'Highest precursor price' : 'Precursor price: no dated, citable series'}
+          </span>
         </div>
       </div>
 
@@ -111,8 +117,14 @@ export default function Flows() {
         </table>
       </DataTableViewport>
 
-      <h3>Precursor prices (USD per kg, country-level) — illustrative</h3>
-      <DataTableViewport label="Illustrative precursor prices">
+      <h3>Precursor prices (USD per kg, country-level)</h3>
+      {prices.length === 0 ? (
+        <p className="note">
+          <span className="unavailable">Unavailable.</span>{' '}
+          {precursorPriceWithheldReason ?? 'No precursor price is on file for this selection.'}
+        </p>
+      ) : (
+      <DataTableViewport label="Precursor prices">
         <table className="data-table">
         <thead>
           <tr><th>Precursor</th><th>Country</th><th>Region</th><th>Year</th><th>Price / kg</th></tr>
@@ -130,6 +142,7 @@ export default function Flows() {
         </tbody>
         </table>
       </DataTableViewport>
+      )}
 
       <p className="note">
         Corridor rows are official: each is a seizure/incident corridor stated
@@ -137,8 +150,9 @@ export default function Flows() {
         data). A subtotal is shown only for explicitly eligible exact rows in
         one canonical quantity-basis group. Non-exact, derived, unqualified,
         and cross-group values remain separate. Highlighted rows mark <strong>China</strong> as a reported
-        origin. Precursor <em>prices</em> remain illustrative — INCB publishes
-        no price series. See the Flow Map tab for corridor arcs.
+        origin. Precursor <em>prices</em> appear only from a dated, citable
+        source; INCB publishes no price series. See the Flow Map tab for
+        corridor arcs.
       </p>
     </section>
   )

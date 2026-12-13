@@ -4,6 +4,8 @@ import type {
   MmNode,
   MmPrecursorFlowRecord,
   MmRegionRecord,
+  MmScoreInput,
+  MmWithheldInput,
 } from '../types'
 import { canonicalSourceId, sourceReliabilityTier, sourceReliabilityWeight, type ReliabilityTier } from './sourceReliability'
 
@@ -42,9 +44,11 @@ export type VerificationTier = 'multi-source' | 'single-source' | 'unverified'
  * score can rank two regions equally while one is trending sharply upward —
  * analysts prioritising review time need the trend, not just the level.
  * 'insufficient-data' means no earlier year exists for comparison, which is
- * itself a signal (not silently defaulted to "stable").
+ * itself a signal (not silently defaulted to "stable"). 'withheld' means an
+ * input of the momentum index has no official published figure, so no trend
+ * is computed.
  */
-export type RiskTrajectory = 'rising' | 'falling' | 'stable' | 'insufficient-data'
+export type RiskTrajectory = 'rising' | 'falling' | 'stable' | 'insufficient-data' | 'withheld'
 
 const TRAJECTORY_RELATIVE_THRESHOLD = 0.15
 
@@ -83,7 +87,7 @@ const AGING_EVIDENCE_CONFIDENCE_PENALTY = 4
  * a property of the reported trade pattern itself, not of how much we trust
  * any one report.
  */
-export type CorridorConcentrationTier = 'diversified' | 'moderate' | 'concentrated' | 'insufficient-data'
+export type CorridorConcentrationTier = 'diversified' | 'moderate' | 'concentrated' | 'insufficient-data' | 'withheld'
 
 const HHI_MODERATE_THRESHOLD = 1500
 const HHI_CONCENTRATED_THRESHOLD = 2500
@@ -361,7 +365,7 @@ function evidenceStalenessTier(ageYears: number | null): EvidenceStaleness {
 function mostRecentEvidenceYear(
   region: string,
   year: number,
-  allRegionRecords: MmRegionRecord[],
+  allRegionRecords: ResolvedRegionRecord[],
   allConflictEvents: MmConflictEventRecord[],
   allPrecursorFlows: MmPrecursorFlowRecord[],
   allOutflows: MmFlowRecord[],
@@ -371,7 +375,7 @@ function mostRecentEvidenceYear(
     if (recordYear > year) return
     if (latest === null || recordYear > latest) latest = recordYear
   }
-  allRegionRecords.filter((r) => r.region === region).forEach((r) => consider(r.year))
+  allRegionRecords.filter((r) => r.region === region && hasRegionValue(r)).forEach((r) => consider(r.year))
   allConflictEvents.filter((r) => r.region === region).forEach((r) => consider(r.year))
   allPrecursorFlows.filter((r) => r.to === region).forEach((r) => consider(r.year))
   allOutflows.filter((r) => r.from === region).forEach((r) => consider(r.year))
@@ -399,7 +403,13 @@ export interface RegionRiskProfile {
   region: string
   label: string
   year: number
-  riskScore: number
+  /**
+   * Composite 0 to 100 score; null when any of its five inputs is withheld for
+   * this region (no official published figure). Never computed from a filled value.
+   */
+  riskScore: number | null
+  /** Why `riskScore` and every value derived from it are withheld; empty when the score is computed. */
+  riskWithheldReasons: string[]
   confidenceScore: number
   /**
    * Count of distinct *independent source families* (see
@@ -419,11 +429,13 @@ export interface RegionRiskProfile {
    */
   rawSourceNameCount: number
   evidenceCount: number
-  conflictPressure: number
-  precursorPressure: number
-  outflowPressure: number
-  syntheticActivity: number
-  opiumHa: number
+  /** Each score input is null when it is withheld for this region (see `riskWithheldReasons`). */
+  conflictPressure: number | null
+  precursorPressure: number | null
+  outflowPressure: number | null
+  syntheticActivity: number | null
+  opiumHa: number | null
+  /** Top score drivers; empty when the score is withheld. */
   drivers: string[]
   verificationTier: VerificationTier
   hasSourceConflict: boolean
@@ -436,8 +448,8 @@ export interface RegionRiskProfile {
   trajectoryChangePct: number | null
   /** Nearest earlier year used for the trajectory comparison; null when none exists. */
   trajectoryBaselineYear: number | null
-  /** Highest riskScore among administratively adjacent regions (0 if none/no adjacency data). */
-  neighborRiskScore: number
+  /** Highest riskScore among administratively adjacent regions (0 if none/no adjacency data); null when a needed score is withheld. */
+  neighborRiskScore: number | null
   /** The adjacent region id driving `neighborRiskScore`; null when no neighbors have data. */
   neighborRegion: string | null
   /**
@@ -445,15 +457,17 @@ export interface RegionRiskProfile {
    * region is, per armed-conflict spatial-diffusion research (spillover/
    * contagion effects decay with distance but are strongest at shared
    * borders — arXiv:2504.03464, arXiv:2506.14817). An early-warning signal
-   * distinct from the region's own evidence-driven riskScore.
+   * distinct from the region's own evidence-driven riskScore. null when this
+   * region's score or a neighbor's score is withheld.
    */
-  spilloverWatch: boolean
+  spilloverWatch: boolean | null
   /**
    * Highest riskScore among regions that share a conflict actor with this
    * region (per `MM_CONFLICT_EVENTS.actor`), excluding this region itself.
-   * 0 when this region has no actor overlap with any other region.
+   * 0 when this region has no actor overlap with any other region; null when a
+   * needed score is withheld.
    */
-  actorNetworkRiskScore: number
+  actorNetworkRiskScore: number | null
   /** The linked region id driving `actorNetworkRiskScore`; null when none. */
   actorNetworkRegion: string | null
   /** The shared actor name driving the `actorNetworkRegion` link; null when none. */
@@ -465,8 +479,9 @@ export interface RegionRiskProfile {
    * network studies find shared combatants/administered zones link risk
    * across non-adjacent territory (bipartite actor-municipality network
    * analysis, arXiv:2508.09051). Never affects the region's own riskScore.
+   * null when this region's score or a linked region's score is withheld.
    */
-  actorNetworkWatch: boolean
+  actorNetworkWatch: boolean | null
   /**
    * True when both `spilloverWatch` (geographic adjacency) and
    * `actorNetworkWatch` (shared conflict actor) fire for this region at
@@ -476,9 +491,9 @@ export interface RegionRiskProfile {
    * early-warning than either alone, following the same logic that makes
    * ensembles of independently-derived conflict-forecast models
    * (e.g. ViEWS-style ensembling) more reliable than any single model.
-   * Never affects the region's own `riskScore`.
+   * Never affects the region's own `riskScore`. null when either signal is withheld.
    */
-  compoundEarlyWarning: boolean
+  compoundEarlyWarning: boolean | null
   /** Most recent year (<= reporting year) with any evidence record for this region; null if none. */
   mostRecentEvidenceYear: number | null
   /** Years between `mostRecentEvidenceYear` and the reporting year; null when there's no evidence at all. */
@@ -509,9 +524,9 @@ export interface RegionRiskProfile {
    * have 2+ independent source families (`multi-source`) while one of them
    * still numerically dominates the risk score, so source *count* alone
    * doesn't guarantee the score is robust to any one source being wrong,
-   * revised, or retracted.
+   * revised, or retracted. null when the score is withheld.
    */
-  singleSourceFragile: boolean
+  singleSourceFragile: boolean | null
   /** Independent source family whose removal alone triggers `singleSourceFragile`; null unless fragile. */
   fragileSourceFamily: string | null
   /** riskScore points that would be lost if `fragileSourceFamily` were removed; null unless fragile. */
@@ -523,21 +538,27 @@ export interface IntelligenceBriefing {
   profiles: RegionRiskProfile[]
   nodes: EvidenceNode[]
   edges: EvidenceEdge[]
+  /** Withheld input declarations in effect for this briefing (echoed for display and export). */
+  withheldInputs: MmWithheldInput[]
+  /**
+   * Counts that depend on a score, a trend or a corridor input are null when
+   * any region's value is withheld: a count over the rest would understate.
+   */
   enterpriseReadiness: {
     provenanceCoveragePct: number
     multiSourceRegions: number
-    highRiskRegions: number
+    highRiskRegions: number | null
     evidenceRecords: number
     conflictedRegions: number
-    risingRegions: number
-    spilloverWatchRegions: number
+    risingRegions: number | null
+    spilloverWatchRegions: number | null
     staleRegions: number
-    concentratedCorridorRegions: number
-    concentratedOutflowCorridorRegions: number
+    concentratedCorridorRegions: number | null
+    concentratedOutflowCorridorRegions: number | null
     /** Regions flagged via `actorNetworkWatch` (shared-actor network contagion, not geographic adjacency). */
-    actorNetworkWatchRegions: number
-    /** Regions flagged `singleSourceFragile` — high-risk classification carried by one dominant source family. */
-    singleSourceFragileRegions: number
+    actorNetworkWatchRegions: number | null
+    /** Regions flagged `singleSourceFragile`: high-risk classification carried by one dominant source family. */
+    singleSourceFragileRegions: number | null
     /**
      * Regions where `rawSourceNameCount` exceeds `sourceDiversity` — i.e.
      * the fusion engine's source-family collapsing actually changed the
@@ -548,15 +569,17 @@ export interface IntelligenceBriefing {
      */
     duplicateSourceNameRegions: number
     /** Regions where both independent early-warning signals (spillover + actor-network) agree. */
-    compoundEarlyWarningRegions: number
+    compoundEarlyWarningRegions: number | null
     /**
      * Outbound corridor towns ranked by systemic (network-wide) chokepoint
      * risk — distinct from any single region's `outflowCorridorTier`. See
      * `computeCorridorChokepoints`.
      */
     chokepoints: CorridorChokepoint[]
-    /** Count of `chokepoints` entries flagged `systemicChokepoint`. */
-    systemicChokepointCount: number
+    /** Count of `chokepoints` entries flagged `systemicChokepoint`; null when outbound seizures are withheld. */
+    systemicChokepointCount: number | null
+    /** Why the chokepoint table is empty when outbound seizures are withheld for any region. */
+    chokepointsWithheldReasons: string[]
   }
 }
 
@@ -737,10 +760,12 @@ function mergeNoteMaps(...maps: Array<Map<string, string[]>>): Map<string, strin
 function momentumIndex(
   region: string,
   year: number,
-  regionRecords: MmRegionRecord[],
+  regionRecords: ResolvedRegionRecord[],
   outflows: MmFlowRecord[],
-): number {
+): number | null {
   const stat = regionRecords.find((r) => r.region === region && r.year === year)
+  // A withheld value (null) is never treated as zero.
+  if (stat && (stat.opiumHa === null || stat.methIndex === null)) return null
   const outflowTotal = outflows
     .filter((f) => f.from === region && f.year === year)
     .reduce((sum, f) => sum + f.quantityKg, 0)
@@ -756,7 +781,7 @@ function momentumIndex(
 function computeTrajectory(
   region: string,
   year: number,
-  allRegionRecords: MmRegionRecord[],
+  allRegionRecords: ResolvedRegionRecord[],
   allOutflows: MmFlowRecord[],
 ): { trajectory: RiskTrajectory; changePct: number | null; baselineYear: number | null } {
   const priorYears = new Set<number>()
@@ -770,6 +795,9 @@ function computeTrajectory(
   const baselineYear = Math.max(...priorYears)
   const current = momentumIndex(region, year, allRegionRecords, allOutflows)
   const baseline = momentumIndex(region, baselineYear, allRegionRecords, allOutflows)
+  if (current === null || baseline === null) {
+    return { trajectory: 'withheld', changePct: null, baselineYear: null }
+  }
 
   if (baseline <= 0) {
     return { trajectory: current > 0 ? 'rising' : 'insufficient-data', changePct: null, baselineYear }
@@ -787,6 +815,34 @@ function computeTrajectory(
 }
 
 const clamp = (value: number, min = 0, max = 100): number => Math.max(min, Math.min(max, value))
+
+/** A region record after withheld declarations apply: a withheld value is null, never a number. */
+interface ResolvedRegionRecord {
+  region: string
+  year: number
+  opiumHa: number | null
+  methIndex: number | null
+}
+
+const hasRegionValue = (record: ResolvedRegionRecord): boolean =>
+  record.opiumHa !== null || record.methIndex !== null
+
+const unique = (values: string[]): string[] => [...new Set(values)]
+
+/** Reason shown when a region record carries no synthetic-drug activity figure. */
+export const NO_PUBLISHED_SYNTHETIC_FIGURE =
+  'No published synthetic-drug activity figure exists for this region and year.'
+
+/** Reasons an input is withheld for one region; a declaration without a region covers every region. */
+function withheldReasons(withheld: MmWithheldInput[], input: MmScoreInput, region: string): string[] {
+  return withheld
+    .filter((w) => w.input === input && (w.region === undefined || w.region === region))
+    .map((w) => w.reason)
+}
+
+/** Count of true flags, or null when any flag is withheld (a partial count would understate). */
+const countOrWithheld = (flags: Array<boolean | null>): number | null =>
+  flags.some((flag) => flag === null) ? null : flags.filter(Boolean).length
 
 const confidenceWeight = (confidence: MmPrecursorFlowRecord['confidence']): number => {
   if (confidence === 'official') return 1
@@ -807,12 +863,36 @@ export function buildMyanmarIntelligenceBriefing(input: {
   regionAdjacency?: Record<string, string[]>
   /** Cross-border corridor towns, for labelling `dominantOutflowCorridor`. Optional; falls back to raw ids when omitted. */
   borderNodes?: MmNode[]
+  /**
+   * Inputs with no official published figure. Records of a withheld input are
+   * ignored, and every value that depends on one is withheld too (null, with
+   * the reason), so no score is ever computed from a filled value.
+   */
+  withheldInputs?: MmWithheldInput[]
 }): IntelligenceBriefing {
   const { year, regions } = input
-  const regionRecords = input.regionRecords.filter((r) => r.year === year)
-  const conflictEvents = input.conflictEvents.filter((r) => r.year === year)
-  const precursorFlows = input.precursorFlows.filter((r) => r.year === year)
-  const outflows = input.outflows.filter((r) => r.year === year)
+  const withheld = input.withheldInputs ?? []
+  const reasonsFor = (kind: MmScoreInput, region: string): string[] => withheldReasons(withheld, kind, region)
+  const isWithheld = (kind: MmScoreInput, region: string): boolean => reasonsFor(kind, region).length > 0
+
+  // Apply the declarations before anything is computed: a withheld value
+  // becomes null and a withheld record is dropped, never counted as zero.
+  const allRegionRecords: ResolvedRegionRecord[] = input.regionRecords
+    .map((r) => ({
+      region: r.region,
+      year: r.year,
+      opiumHa: isWithheld('opiumCultivation', r.region) ? null : r.opiumHa,
+      methIndex: isWithheld('syntheticActivity', r.region) ? null : r.methIndex,
+    }))
+    .filter(hasRegionValue)
+  const allConflictEvents = input.conflictEvents.filter((e) => !isWithheld('conflictEvents', e.region))
+  const allPrecursorFlows = input.precursorFlows.filter((f) => !isWithheld('precursorInflows', f.to))
+  const allOutflows = input.outflows.filter((f) => !isWithheld('outboundSeizures', f.from))
+
+  const regionRecords = allRegionRecords.filter((r) => r.year === year)
+  const conflictEvents = allConflictEvents.filter((r) => r.year === year)
+  const precursorFlows = allPrecursorFlows.filter((r) => r.year === year)
+  const outflows = allOutflows.filter((r) => r.year === year)
   const labelByRegion = new Map([...regions, ...(input.borderNodes ?? [])].map((r) => [r.id, r.label]))
 
   const precursorByRegion = new Map<string, number>()
@@ -833,21 +913,53 @@ export function buildMyanmarIntelligenceBriefing(input: {
 
   const maxPrecursor = Math.max(0, ...precursorByRegion.values())
   const maxOutflow = Math.max(0, ...outflowByRegion.values())
-  const maxOpium = Math.max(0, ...regionRecords.map((r) => r.opiumHa))
+  const maxOpium = Math.max(0, ...regionRecords.map((r) => r.opiumHa ?? 0))
   const conflictNotesByRegion = mergeNoteMaps(
     detectPrecursorConflicts(precursorFlows),
     detectConflictEventConflicts(conflictEvents),
     detectOutflowConflicts(outflows),
   )
 
-  const profiles = regions.map((region) => {
+  const profiles: RegionRiskProfile[] = regions.map((region) => {
     const stat = regionRecords.find((r) => r.region === region.id)
-    const conflictPressure = conflictByRegion.get(region.id) ?? 0
-    const precursorPressure = normalizedShare(precursorByRegion.get(region.id) ?? 0, maxPrecursor)
-    const outflowPressure = normalizedShare(outflowByRegion.get(region.id) ?? 0, maxOutflow)
-    const syntheticActivity = stat?.methIndex ?? 0
-    const opiumHa = stat?.opiumHa ?? 0
-    const opiumPressure = normalizedShare(opiumHa, maxOpium)
+
+    // Why each score input is unavailable for this region (empty = available).
+    const conflictReasons = reasonsFor('conflictEvents', region.id)
+    const precursorReasons = reasonsFor('precursorInflows', region.id)
+    const outflowReasons = reasonsFor('outboundSeizures', region.id)
+    const opiumReasons = reasonsFor('opiumCultivation', region.id)
+    const syntheticReasons = reasonsFor('syntheticActivity', region.id)
+    if (syntheticReasons.length === 0 && stat && stat.methIndex === null) {
+      syntheticReasons.push(NO_PUBLISHED_SYNTHETIC_FIGURE)
+    }
+
+    const conflictPressure = conflictReasons.length ? null : (conflictByRegion.get(region.id) ?? 0)
+    const precursorPressure = precursorReasons.length
+      ? null
+      : normalizedShare(precursorByRegion.get(region.id) ?? 0, maxPrecursor)
+    const outflowPressure = outflowReasons.length
+      ? null
+      : normalizedShare(outflowByRegion.get(region.id) ?? 0, maxOutflow)
+    const syntheticActivity = syntheticReasons.length ? null : (stat?.methIndex ?? 0)
+    const opiumHa = opiumReasons.length ? null : (stat?.opiumHa ?? 0)
+    const opiumPressure = opiumHa === null ? null : normalizedShare(opiumHa, maxOpium)
+
+    // The composite exists only when all five inputs exist.
+    const scoreInputs =
+      conflictPressure === null ||
+      precursorPressure === null ||
+      outflowPressure === null ||
+      syntheticActivity === null ||
+      opiumPressure === null
+        ? null
+        : { conflictPressure, precursorPressure, outflowPressure, syntheticActivity, opiumPressure }
+    const riskWithheldReasons = unique([
+      ...conflictReasons,
+      ...precursorReasons,
+      ...outflowReasons,
+      ...syntheticReasons,
+      ...opiumReasons,
+    ])
 
     const regionSources = new Set<string>()
     conflictEvents.filter((r) => r.region === region.id).forEach((r) => regionSources.add(r.sourceName))
@@ -881,30 +993,32 @@ export function buildMyanmarIntelligenceBriefing(input: {
       ? sourceReliabilityWeights.reduce((sum, w) => sum + w, 0) / sourceReliabilityWeights.length
       : 0
 
-    const riskScore = clamp(
-      conflictPressure * 0.25 +
-      precursorPressure * 0.25 +
-      outflowPressure * 0.2 +
-      syntheticActivity * 0.2 +
-      opiumPressure * 0.1,
-    )
+    const riskScore = scoreInputs === null
+      ? null
+      : clamp(
+        scoreInputs.conflictPressure * 0.25 +
+        scoreInputs.precursorPressure * 0.25 +
+        scoreInputs.outflowPressure * 0.2 +
+        scoreInputs.syntheticActivity * 0.2 +
+        scoreInputs.opiumPressure * 0.1,
+      )
     const conflictNotes = conflictNotesByRegion.get(region.id) ?? []
     const hasSourceConflict = conflictNotes.length > 0
 
-    const { trajectory, changePct: trajectoryChangePct, baselineYear: trajectoryBaselineYear } = computeTrajectory(
-      region.id,
-      year,
-      input.regionRecords,
-      input.outflows,
-    )
+    // The momentum index reads cultivation, synthetic activity and outbound
+    // seizures; a withheld one withholds the trend instead of zeroing it.
+    const { trajectory, changePct: trajectoryChangePct, baselineYear: trajectoryBaselineYear } =
+      opiumReasons.length || syntheticReasons.length || outflowReasons.length
+        ? { trajectory: 'withheld' as RiskTrajectory, changePct: null, baselineYear: null }
+        : computeTrajectory(region.id, year, allRegionRecords, allOutflows)
 
     const evidenceYear = mostRecentEvidenceYear(
       region.id,
       year,
-      input.regionRecords,
-      input.conflictEvents,
-      input.precursorFlows,
-      input.outflows,
+      allRegionRecords,
+      allConflictEvents,
+      allPrecursorFlows,
+      allOutflows,
     )
     const evidenceAgeYears = evidenceYear === null ? null : year - evidenceYear
     const evidenceStaleness = evidenceStalenessTier(evidenceAgeYears)
@@ -926,53 +1040,64 @@ export function buildMyanmarIntelligenceBriefing(input: {
     const verificationTier: VerificationTier =
       regionSourceFamilies.size >= 2 ? 'multi-source' : regionSourceFamilies.size === 1 ? 'single-source' : 'unverified'
 
+    const noConcentration = { hhi: null, dominantCorridor: null, dominantSharePct: null }
     const { hhi: precursorCorridorHHI, dominantCorridor: dominantPrecursorCorridor, dominantSharePct: dominantPrecursorCorridorSharePct } =
-      computeCorridorConcentration(region.id, precursorFlows)
-    const precursorCorridorTier = corridorConcentrationTier(precursorCorridorHHI)
+      precursorReasons.length ? noConcentration : computeCorridorConcentration(region.id, precursorFlows)
+    const precursorCorridorTier: CorridorConcentrationTier =
+      precursorReasons.length ? 'withheld' : corridorConcentrationTier(precursorCorridorHHI)
 
     const { hhi: outflowCorridorHHI, dominantCorridor: dominantOutflowCorridorId, dominantSharePct: dominantOutflowCorridorSharePct } =
-      computeOutflowCorridorConcentration(region.id, outflows)
-    const outflowCorridorTier = corridorConcentrationTier(outflowCorridorHHI)
+      outflowReasons.length ? noConcentration : computeOutflowCorridorConcentration(region.id, outflows)
+    const outflowCorridorTier: CorridorConcentrationTier =
+      outflowReasons.length ? 'withheld' : corridorConcentrationTier(outflowCorridorHHI)
     const dominantOutflowCorridor = dominantOutflowCorridorId ? (labelByRegion.get(dominantOutflowCorridorId) ?? dominantOutflowCorridorId) : null
 
-    const { fragile: singleSourceFragile, family: fragileSourceFamily, scoreDrop: fragileScoreDrop } = computeSingleSourceFragility({
-      // Rounded, matching the exposed `profile.riskScore`: a region displayed
-      // as high-risk (e.g. 69.5 → 70) must also be eligible for the
-      // fragility check, or the two definitions of "high-risk" drift apart.
-      riskScore: Math.round(riskScore),
-      conflictPressure,
-      syntheticActivity,
-      opiumPressure,
-      maxPrecursor,
-      maxOutflow,
-      regionPrecursorFlows: precursorFlows.filter((f) => f.to === region.id),
-      regionOutflows: outflows.filter((f) => f.from === region.id),
-    })
+    const fragility: { fragile: boolean | null; family: string | null; scoreDrop: number | null } =
+      scoreInputs === null || riskScore === null
+        ? { fragile: null, family: null, scoreDrop: null }
+        : computeSingleSourceFragility({
+          // Rounded, matching the exposed `profile.riskScore`: a region displayed
+          // as high-risk (e.g. 69.5 → 70) must also be eligible for the
+          // fragility check, or the two definitions of "high-risk" drift apart.
+          riskScore: Math.round(riskScore),
+          conflictPressure: scoreInputs.conflictPressure,
+          syntheticActivity: scoreInputs.syntheticActivity,
+          opiumPressure: scoreInputs.opiumPressure,
+          maxPrecursor,
+          maxOutflow,
+          regionPrecursorFlows: precursorFlows.filter((f) => f.to === region.id),
+          regionOutflows: outflows.filter((f) => f.from === region.id),
+        })
 
-    const drivers = [
-      [conflictPressure, 'conflict pressure'],
-      [precursorPressure, 'inbound precursor pressure'],
-      [outflowPressure, 'seized outbound flow'],
-      [syntheticActivity, 'synthetic-drug activity'],
-      [opiumPressure, 'opium cultivation'],
-    ]
-      .sort((a, b) => Number(b[0]) - Number(a[0]))
-      .slice(0, 3)
-      .map(([, label]) => String(label))
+    const drivers = scoreInputs === null
+      ? []
+      : [
+        [scoreInputs.conflictPressure, 'conflict pressure'],
+        [scoreInputs.precursorPressure, 'inbound precursor pressure'],
+        [scoreInputs.outflowPressure, 'seized outbound flow'],
+        [scoreInputs.syntheticActivity, 'synthetic-drug activity'],
+        [scoreInputs.opiumPressure, 'opium cultivation'],
+      ]
+        .sort((a, b) => Number(b[0]) - Number(a[0]))
+        .slice(0, 3)
+        .map(([, label]) => String(label))
+
+    const roundOrNull = (value: number | null): number | null => (value === null ? null : Math.round(value))
 
     return {
       region: region.id,
       label: labelByRegion.get(region.id) ?? region.id,
       year,
-      riskScore: Math.round(riskScore),
+      riskScore: roundOrNull(riskScore),
+      riskWithheldReasons,
       confidenceScore: Math.round(confidenceScore),
       sourceDiversity: regionSourceFamilies.size,
       rawSourceNameCount: regionSources.size,
       evidenceCount,
-      conflictPressure: Math.round(conflictPressure),
-      precursorPressure: Math.round(precursorPressure),
-      outflowPressure: Math.round(outflowPressure),
-      syntheticActivity: Math.round(syntheticActivity),
+      conflictPressure: roundOrNull(conflictPressure),
+      precursorPressure: roundOrNull(precursorPressure),
+      outflowPressure: roundOrNull(outflowPressure),
+      syntheticActivity: roundOrNull(syntheticActivity),
       opiumHa,
       drivers,
       verificationTier,
@@ -993,16 +1118,16 @@ export function buildMyanmarIntelligenceBriefing(input: {
       outflowCorridorTier,
       dominantOutflowCorridor,
       dominantOutflowCorridorSharePct,
-      singleSourceFragile,
-      fragileSourceFamily,
-      fragileScoreDrop,
+      singleSourceFragile: fragility.fragile,
+      fragileSourceFamily: fragility.family,
+      fragileScoreDrop: fragility.scoreDrop,
       // Filled in below, once every region's own riskScore is known.
       neighborRiskScore: 0,
-      neighborRegion: null as string | null,
+      neighborRegion: null,
       spilloverWatch: false,
       actorNetworkRiskScore: 0,
-      actorNetworkRegion: null as string | null,
-      actorNetworkActor: null as string | null,
+      actorNetworkRegion: null,
+      actorNetworkActor: null,
       actorNetworkWatch: false,
       compoundEarlyWarning: false,
     }
@@ -1015,15 +1140,22 @@ export function buildMyanmarIntelligenceBriefing(input: {
   // arXiv:2506.14817 grid-resolution conflict forecasting that jointly learns
   // spatial contagion). This is a second pass over already-scored regions —
   // it never affects a region's own riskScore, only an explicit watch flag.
+  // A withheld score on either side withholds the flag rather than calming it.
   const riskByRegion = new Map(profiles.map((p) => [p.region, p.riskScore]))
   const adjacency = input.regionAdjacency ?? {}
   for (const profile of profiles) {
-    const neighbors = adjacency[profile.region] ?? []
+    const neighbors = (adjacency[profile.region] ?? []).filter((neighborId) => riskByRegion.has(neighborId))
+    if (profile.riskScore === null || neighbors.some((neighborId) => riskByRegion.get(neighborId) === null)) {
+      profile.neighborRiskScore = null
+      profile.neighborRegion = null
+      profile.spilloverWatch = null
+      continue
+    }
     let neighborRiskScore = 0
     let neighborRegion: string | null = null
     for (const neighborId of neighbors) {
       const score = riskByRegion.get(neighborId)
-      if (score !== undefined && score > neighborRiskScore) {
+      if (typeof score === 'number' && score > neighborRiskScore) {
         neighborRiskScore = score
         neighborRegion = neighborId
       }
@@ -1040,18 +1172,33 @@ export function buildMyanmarIntelligenceBriefing(input: {
   // armed actor even when they don't border each other (see `actorsByRegion`
   // doc comment). This is a separate pass from geographic spillover above —
   // it never affects a region's own riskScore, only an explicit watch flag.
+  // As above, a withheld score on either side withholds the flag.
   const actorsForRegion = actorsByRegion(conflictEvents)
   for (const profile of profiles) {
     const myActors = actorsForRegion.get(profile.region) ?? new Set<string>()
+    const linked = profiles.filter((other) => {
+      if (other.region === profile.region) return false
+      const otherActors = actorsForRegion.get(other.region) ?? new Set<string>()
+      return [...myActors].some((actor) => otherActors.has(actor))
+    })
+    const ownScore = profile.riskScore
+    if (ownScore === null || linked.some((other) => other.riskScore === null)) {
+      profile.actorNetworkRiskScore = null
+      profile.actorNetworkRegion = null
+      profile.actorNetworkActor = null
+      profile.actorNetworkWatch = null
+      profile.compoundEarlyWarning = null
+      continue
+    }
     let actorNetworkRiskScore = 0
     let actorNetworkRegion: string | null = null
     let actorNetworkActor: string | null = null
-    for (const other of profiles) {
-      if (other.region === profile.region) continue
+    for (const other of linked) {
       const otherActors = actorsForRegion.get(other.region) ?? new Set<string>()
       const sharedActor = [...myActors].find((actor) => otherActors.has(actor))
-      if (sharedActor && other.riskScore > actorNetworkRiskScore) {
-        actorNetworkRiskScore = other.riskScore
+      const otherScore = other.riskScore ?? 0
+      if (sharedActor && otherScore > actorNetworkRiskScore) {
+        actorNetworkRiskScore = otherScore
         actorNetworkRegion = other.region
         actorNetworkActor = sharedActor
       }
@@ -1061,51 +1208,59 @@ export function buildMyanmarIntelligenceBriefing(input: {
     profile.actorNetworkActor = actorNetworkActor
     profile.actorNetworkWatch =
       actorNetworkRiskScore >= ACTOR_NETWORK_HIGH_RISK_THRESHOLD &&
-      profile.riskScore < ACTOR_NETWORK_HIGH_RISK_THRESHOLD &&
-      actorNetworkRiskScore - profile.riskScore >= ACTOR_NETWORK_GAP_THRESHOLD
+      ownScore < ACTOR_NETWORK_HIGH_RISK_THRESHOLD &&
+      actorNetworkRiskScore - ownScore >= ACTOR_NETWORK_GAP_THRESHOLD
     // Compound pass: both independent early-warning signals firing on the
     // same region is a corroborated ensemble result, not just two separate
     // low-confidence hints — see doc comment on `compoundEarlyWarning`.
-    profile.compoundEarlyWarning = profile.spilloverWatch && profile.actorNetworkWatch
+    profile.compoundEarlyWarning = profile.spilloverWatch === null
+      ? null
+      : profile.spilloverWatch && profile.actorNetworkWatch
   }
 
-  profiles.sort((a, b) => b.riskScore - a.riskScore)
+  // Withheld scores sort after computed ones, keeping region order among themselves.
+  profiles.sort((a, b) => (b.riskScore ?? -1) - (a.riskScore ?? -1))
 
   const { nodes, edges } = buildEvidenceGraph({ regions, conflictEvents, precursorFlows, outflows, borderNodes: input.borderNodes })
-  const chokepoints = computeCorridorChokepoints(outflows, labelByRegion)
+  const chokepointsWithheldReasons = unique(regions.flatMap((region) => reasonsFor('outboundSeizures', region.id)))
+  const chokepoints = chokepointsWithheldReasons.length ? [] : computeCorridorChokepoints(outflows, labelByRegion)
   const regionsWithProvenance = profiles.filter((p) => p.evidenceCount > 1 && p.sourceDiversity > 0).length
   const conflictedRegions = profiles.filter((p) => p.hasSourceConflict).length
-  const spilloverWatchRegions = profiles.filter((p) => p.spilloverWatch).length
   const staleRegions = profiles.filter((p) => p.evidenceStaleness === 'stale').length
-  const concentratedCorridorRegions = profiles.filter((p) => p.precursorCorridorTier === 'concentrated').length
-  const concentratedOutflowCorridorRegions = profiles.filter((p) => p.outflowCorridorTier === 'concentrated').length
   const duplicateSourceNameRegions = profiles.filter((p) => p.rawSourceNameCount > p.sourceDiversity).length
-  const actorNetworkWatchRegions = profiles.filter((p) => p.actorNetworkWatch).length
-  const singleSourceFragileRegions = profiles.filter((p) => p.singleSourceFragile).length
-  const compoundEarlyWarningRegions = profiles.filter((p) => p.compoundEarlyWarning).length
+  const tierCount = (tiers: CorridorConcentrationTier[]): number | null =>
+    tiers.includes('withheld') ? null : tiers.filter((tier) => tier === 'concentrated').length
 
   return {
     year,
     profiles,
     nodes,
     edges,
+    withheldInputs: withheld,
     enterpriseReadiness: {
       provenanceCoveragePct: regions.length ? Math.round((regionsWithProvenance / regions.length) * 100) : 0,
       multiSourceRegions: profiles.filter((p) => p.sourceDiversity >= 2).length,
-      highRiskRegions: profiles.filter((p) => p.riskScore >= 70).length,
+      highRiskRegions: profiles.some((p) => p.riskScore === null)
+        ? null
+        : profiles.filter((p) => (p.riskScore ?? 0) >= 70).length,
       evidenceRecords: conflictEvents.length + precursorFlows.length + outflows.length + regionRecords.length,
       conflictedRegions,
-      risingRegions: profiles.filter((p) => p.trajectory === 'rising').length,
-      spilloverWatchRegions,
+      risingRegions: profiles.some((p) => p.trajectory === 'withheld')
+        ? null
+        : profiles.filter((p) => p.trajectory === 'rising').length,
+      spilloverWatchRegions: countOrWithheld(profiles.map((p) => p.spilloverWatch)),
       staleRegions,
-      concentratedCorridorRegions,
-      concentratedOutflowCorridorRegions,
+      concentratedCorridorRegions: tierCount(profiles.map((p) => p.precursorCorridorTier)),
+      concentratedOutflowCorridorRegions: tierCount(profiles.map((p) => p.outflowCorridorTier)),
       duplicateSourceNameRegions,
-      actorNetworkWatchRegions,
-      singleSourceFragileRegions,
-      compoundEarlyWarningRegions,
+      actorNetworkWatchRegions: countOrWithheld(profiles.map((p) => p.actorNetworkWatch)),
+      singleSourceFragileRegions: countOrWithheld(profiles.map((p) => p.singleSourceFragile)),
+      compoundEarlyWarningRegions: countOrWithheld(profiles.map((p) => p.compoundEarlyWarning)),
       chokepoints,
-      systemicChokepointCount: chokepoints.filter((c) => c.systemicChokepoint).length,
+      systemicChokepointCount: chokepointsWithheldReasons.length
+        ? null
+        : chokepoints.filter((c) => c.systemicChokepoint).length,
+      chokepointsWithheldReasons,
     },
   }
 }

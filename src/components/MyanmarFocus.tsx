@@ -2,17 +2,28 @@ import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
 import { geoMercator } from 'd3-geo'
 import topology from '../data/countries-ind.json'
 import { COUNTRY_CENTROIDS, PRECURSORS } from '../data/flows'
+import { MM_SCORE_INPUT_LABELS } from '../data/myanmar'
 import { useData } from '../lib/dataStore'
 import { explainMyanmar } from '../lib/explain'
 import { arcPath, countriesFromTopology, pathForGeometry, projectedPoint } from '../lib/mapSvg'
 import DataTableViewport from './DataTableViewport'
 import Explainer from './Explainer'
+import type { MmScoreInput } from '../types'
 
 const widthScale = (qty: number, max: number): number => (max ? 1 + (qty / max) * 5 : 1)
 const fmtKg = (v: number): string => `${Number(v).toLocaleString()} kg`
 const MAP_WIDTH = 800
 const MAP_HEIGHT = 460
 const countries = countriesFromTopology(topology)
+/** Map fill for a region whose activity index is unavailable: neutral, never the low end of the scale. */
+const UNAVAILABLE_FILL = '#6b7591'
+
+/** Shown when a region has no record for the selected year. */
+const NO_RECORD_REASON = 'No published figure for this region and year.'
+
+function Unavailable({ reason }: { reason: string }) {
+  return <span className="unavailable" title={reason}>Unavailable</span>
+}
 
 export default function MyanmarFocus() {
   const {
@@ -22,6 +33,7 @@ export default function MyanmarFocus() {
     mmFlowRecords,
     mmConflictEvents,
     mmPrecursorFlows,
+    mmWithheldInputs,
   } = useData()
   const [yearIdx, setYearIdx] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -85,12 +97,28 @@ export default function MyanmarFocus() {
     [mmPrecursorFlows],
   )
 
-  const haFor = (id: string): number => regionRows.find((r) => r.region === id)?.opiumHa ?? 0
-  const methFor = (id: string): number => regionRows.find((r) => r.region === id)?.methIndex ?? 0
-  const conflictFor = (id: string): number =>
-    conflictEvents
-      .filter((r) => r.region === id)
-      .reduce((max, r) => Math.max(max, r.intensity), 0)
+  // Why an input is unavailable for a region (declarations without a region
+  // cover every region); null when the input is available.
+  const withheldReason = (input: MmScoreInput, id?: string): string | null => {
+    const reasons = mmWithheldInputs
+      .filter((w) => w.input === input && (w.region === undefined || w.region === id))
+      .map((w) => w.reason)
+    return reasons.length ? reasons.join(' ') : null
+  }
+  const reasonFor = (input: MmScoreInput, id: string): string => withheldReason(input, id) ?? NO_RECORD_REASON
+  // A withheld or missing value is null and reads as unavailable; it is never drawn or printed as 0.
+  const rowFor = (id: string) => regionRows.find((r) => r.region === id)
+  const haFor = (id: string): number | null =>
+    withheldReason('opiumCultivation', id) ? null : rowFor(id)?.opiumHa ?? null
+  const methFor = (id: string): number | null =>
+    withheldReason('syntheticActivity', id) ? null : rowFor(id)?.methIndex ?? null
+  const conflictFor = (id: string): number | null =>
+    withheldReason('conflictEvents', id)
+      ? null
+      : conflictEvents
+        .filter((r) => r.region === id)
+        .reduce((max, r) => Math.max(max, r.intensity), 0)
+  const regionLabelOf = (w: { region?: string }): string => (w.region ? ` (${labelOf(w.region)})` : '')
   const precursorLabel = (id: string): string => PRECURSORS.find((p) => p.id === id)?.label ?? id
 
   return (
@@ -101,7 +129,22 @@ export default function MyanmarFocus() {
         index). Rings show civil-war conflict pressure; dashed inbound arcs show
         China and other source countries sending precursor classes toward Myanmar
         regions, while solid arcs show seized drug volumes leaving border corridors.
+        A layer with no official published figure is not drawn: it is listed
+        below as unavailable, with the reason.
       </p>
+
+      {mmWithheldInputs.length > 0 && (
+        <div className="withheld-inputs">
+          <h3>Unavailable layers</h3>
+          <ul>
+            {mmWithheldInputs.map((w) => (
+              <li key={`${w.input}-${w.region ?? 'all'}`}>
+                <strong>{MM_SCORE_INPUT_LABELS[w.input]}{regionLabelOf(w)}:</strong> {w.reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="timeline">
         <button className="play-btn" onClick={() => setPlaying((p) => !p)} disabled={years.length < 2}>
@@ -187,13 +230,20 @@ export default function MyanmarFocus() {
             const ha = haFor(rg.id)
             const meth = methFor(rg.id)
             const conflict = conflictFor(rg.id)
-            const r = 3 + (maxHa ? (ha / maxHa) * 12 : 0)
-            const ring = r + 3 + (maxConflict ? (conflict / maxConflict) * 6 : 0)
-            const fill = `rgb(${110 + Math.round(meth * 1.45)}, ${120 - Math.round(meth * 0.5)}, 90)`
+            const r = 3 + (maxHa && ha !== null ? (ha / maxHa) * 12 : 0)
+            const ring = r + 3 + (maxConflict && conflict !== null ? (conflict / maxConflict) * 6 : 0)
+            const fill = meth === null
+              ? UNAVAILABLE_FILL
+              : `rgb(${110 + Math.round(meth * 1.45)}, ${120 - Math.round(meth * 0.5)}, 90)`
+            const facts = [
+              ha === null ? 'opium poppy unavailable' : `${ha.toLocaleString()} ha opium poppy`,
+              meth === null ? 'synthetic-drug activity unavailable' : `synthetic-drug activity ${meth}/100`,
+              conflict === null ? 'conflict pressure unavailable' : `conflict pressure ${conflict}/100`,
+            ].join(', ')
             return (
               <g key={rg.id} transform={`translate(${point[0]} ${point[1]})`}>
-                <title>{`${rg.label} — ${ha.toLocaleString()} ha opium poppy, synthetic-drug activity ${meth}/100, conflict pressure ${conflict}/100 (${currentYear ?? '—'})`}</title>
-                {conflict > 0 && (
+                <title>{`${rg.label}: ${facts} (${currentYear ?? 'no year'})`}</title>
+                {conflict !== null && conflict > 0 && (
                   <circle r={ring} fill="none" stroke="#ffab98" strokeOpacity={0.45} strokeWidth={1.2} />
                 )}
                 <circle r={r} fill={fill} fillOpacity={0.85} stroke="#0a0f1a" strokeWidth={0.8} />
@@ -219,9 +269,18 @@ export default function MyanmarFocus() {
           {mmRegions.map((rg) => (
             <tr key={rg.id}>
               <td className={rg.id.startsWith('shan') || rg.id === 'wa' ? 'hot' : ''}>{rg.label}</td>
-              <td>{haFor(rg.id).toLocaleString()} ha</td>
-              <td>{methFor(rg.id)} / 100</td>
-              <td>{conflictFor(rg.id)} / 100</td>
+              <td>{(() => {
+                const ha = haFor(rg.id)
+                return ha === null ? <Unavailable reason={reasonFor('opiumCultivation', rg.id)} /> : `${ha.toLocaleString()} ha`
+              })()}</td>
+              <td>{(() => {
+                const meth = methFor(rg.id)
+                return meth === null ? <Unavailable reason={reasonFor('syntheticActivity', rg.id)} /> : `${meth} / 100`
+              })()}</td>
+              <td>{(() => {
+                const conflict = conflictFor(rg.id)
+                return conflict === null ? <Unavailable reason={reasonFor('conflictEvents', rg.id)} /> : `${conflict} / 100`
+              })()}</td>
             </tr>
           ))}
         </tbody>
@@ -250,6 +309,12 @@ export default function MyanmarFocus() {
       </DataTableViewport>
 
       <h3>Inbound precursor flows to Myanmar — {currentYear ?? '—'}</h3>
+      {precursorFlows.length === 0 ? (
+        <p className="note">
+          <span className="unavailable">Unavailable.</span>{' '}
+          {withheldReason('precursorInflows') ?? `No inflow record is on file for ${currentYear ?? 'this year'}.`}
+        </p>
+      ) : (
       <DataTableViewport label={`Inbound precursor flows to Myanmar for ${currentYear ?? 'the latest year'}`}>
         <table className="data-table">
         <thead>
@@ -270,12 +335,21 @@ export default function MyanmarFocus() {
         </tbody>
         </table>
       </DataTableViewport>
+      )}
+
+      {flows.length === 0 && (
+        <p className="note">
+          <strong>Outbound seizure corridors:</strong>{' '}
+          {withheldReason('outboundSeizures') ?? `No corridor record is on file for ${currentYear ?? 'this year'}.`}
+        </p>
+      )}
 
       <p className="note">
         Region grain matches the UNODC Myanmar Opium Survey (cultivation by
         township/region) — published, aggregate, non-navigable. Activity and
         conflict indexes are relative indicators, not production volumes or live
-        tactical reporting.
+        tactical reporting. A value with no official published figure reads as
+        unavailable and is never shown as zero.
       </p>
     </section>
   )

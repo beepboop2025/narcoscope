@@ -38,6 +38,8 @@ export function riskProfilesToCsv(briefing: IntelligenceBriefing): string {
     'outflowCorridorHHI', 'outflowCorridorTier', 'dominantOutflowCorridor', 'dominantOutflowCorridorSharePct',
     'singleSourceFragile', 'fragileSourceFamily', 'fragileScoreDrop',
     'topDrivers',
+    // Empty when the score is computed; otherwise why every withheld (blank) field above is blank.
+    'riskWithheldReasons',
   ]
   const rows = briefing.profiles.map((p) => [
     p.region, p.label, p.year, p.riskScore, p.confidenceScore, p.verificationTier,
@@ -53,6 +55,7 @@ export function riskProfilesToCsv(briefing: IntelligenceBriefing): string {
     p.outflowCorridorHHI, p.outflowCorridorTier, p.dominantOutflowCorridor, p.dominantOutflowCorridorSharePct,
     p.singleSourceFragile, p.fragileSourceFamily, p.fragileScoreDrop,
     p.drivers.join('; '),
+    p.riskWithheldReasons.join(' '),
   ])
   return toCsv(headers, rows)
 }
