@@ -2,7 +2,7 @@
   "$schema": "./narcoscope-palimpsest-corridors-v2.schema.json",
   "schemaVersion": "narcoscope.palimpsest.corridor-aggregate.v2",
   "artifactId": "narcoscope.china-pakistan-myanmar.official-coverage",
-  "dataAsOf": "2026-12-13",
+  "dataAsOf": "2026-12-14",
   "geographies": [
     {
       "country": "China",
@@ -55,10 +55,10 @@
         "title": "World Drug Report 2026, Statistical Annex 8.1: Prices and purities of drugs",
         "url": "https://www.unodc.org/documents/data-and-analysis/WDR_2026/Annex/8.1_Prices_and_purities_of_drugs.xlsx",
         "sourceEdition": "2026",
-        "localDataDate": "2026-12-13",
+        "localDataDate": "2026-12-14",
         "input": {
           "path": "src/data/prices.ts",
-          "sha256": "7d9477e7d02849917ddbed84c5bfb3cb9f55aa71aa5612bdffbe1270cce74b75"
+          "sha256": "575a5cfc6f9209be1043eca48917effcc0d7caf7076e274c532e30a63fc8c2d8"
         }
       },
       "data": null,
@@ -155,7 +155,7 @@
         "retrievedAt": "2026-08-12T13:50:25Z",
         "input": {
           "path": "src/data/flows.ts",
-          "sha256": "00799d3f4c7756a7790ccea8e1d0b8c4ac5fa97f7b7df26fe972d074864bc4dc"
+          "sha256": "efe0efaaf3c8a3ae11366d7054790f4a5da2996337ca4231b9fc9e712cd181d8"
         }
       },
       "data": {
@@ -266,17 +266,17 @@
         "kind": "snapshot",
         "fromYear": null,
         "toYear": null,
-        "snapshotDate": "2026-12-13"
+        "snapshotDate": "2026-12-14"
       },
       "provenance": {
         "publisher": "US Department of the Treasury, Office of Foreign Assets Control",
         "title": "US Treasury OFAC - Specially Designated Nationals List",
         "url": "https://sanctionslist.ofac.treas.gov/Home/SdnList",
         "sourceEdition": "SDN snapshot",
-        "localDataDate": "2026-12-13",
+        "localDataDate": "2026-12-14",
         "input": {
           "path": "src/data/designations.json",
-          "sha256": "ab68eb1876c8d641fbdcd1941c9e0458b70f933a0d0098a6a9686b140b5c53a7"
+          "sha256": "711f10e36e824c8d77238d7631a43f26b7ca2e2892c10b6f66ac7c866049567e"
         }
       },
       "data": {
