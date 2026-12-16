@@ -1,6 +1,6 @@
 {
   "schema": "narcoscope.evidence-wire.v1",
-  "generatedAt": "2026-12-16T21:51:42.024Z",
+  "generatedAt": "2026-12-16T22:22:56.158Z",
   "status": "partial",
   "window": {
     "start": "2026-08-19T12:00:00.000Z",
@@ -14,7 +14,7 @@
       "sourceId": "europol-news",
       "sourceName": "Europol · Newsroom",
       "publishedAt": null,
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -31,7 +31,7 @@
       "sourceId": "europol-news",
       "sourceName": "Europol · Newsroom",
       "publishedAt": null,
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -48,7 +48,7 @@
       "sourceId": "europol-news",
       "sourceName": "Europol · Newsroom",
       "publishedAt": null,
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -65,7 +65,7 @@
       "sourceId": "treasury-press",
       "sourceName": "U.S. Treasury · Press releases",
       "publishedAt": "2026-12-16T13:30:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "designation",
@@ -163,6 +163,40 @@
       "publicationAllowed": true
     },
     {
+      "id": "doj-justice-news-107ce337cb8b253c3407",
+      "title": "Presque Isle Man Sentenced for Sex Trafficking and Enticement Offenses",
+      "url": "https://www.justice.gov/usao-me/pr/presque-isle-man-sentenced-sex-trafficking-and-enticement-offenses",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-16T12:00:00.000Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "sentencing",
+      "topics": [
+        "human trafficking"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-140ebf053e62d8f1eed6",
+      "title": "Homeland Security Task Force Partners Arrest Irvington Woman and Marlton Man Sentenced to 120 Months in Prison Charged for Roles in Drug Trafficking Conspiracy",
+      "url": "https://www.justice.gov/usao-nj/pr/marlton-man-sentenced-120-months-prison-and-irvington-woman-charged-roles-drug",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-16T12:00:00.000Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "sentencing",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
       "id": "doj-justice-news-14929dc386af73edd1a8",
       "title": "Illegal Alien Arrested for Receiving Cocaine Packages from Puerto Rico",
       "url": "https://www.justice.gov/usao-ma/pr/illegal-alien-arrested-receiving-cocaine-packages-puerto-rico",
@@ -175,6 +209,23 @@
       "legalStage": "charge",
       "topics": [
         "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-175b89938ee40ad47908",
+      "title": "Sin City Deciples Members Sentenced to Prison for Racketeering Conspiracy",
+      "url": "https://www.justice.gov/usao-ndin/pr/sin-city-deciples-members-sentenced-prison-racketeering-conspiracy",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-16T12:00:00.000Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "sentencing",
+      "topics": [
+        "organized crime"
       ],
       "countries": [],
       "publicationAllowed": true
@@ -250,6 +301,23 @@
       "publicationAllowed": true
     },
     {
+      "id": "doj-justice-news-4f0ee24444ef5b7f2b5a",
+      "title": "Youngstown Man Trafficking Meth and Fentanyl Out of his Home Sentenced to 10 Years in Prison",
+      "url": "https://www.justice.gov/usao-ndoh/pr/youngstown-man-trafficking-meth-and-fentanyl-out-his-home-sentenced-10-years-prison-0",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-16T12:00:00.000Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "sentencing",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
       "id": "doj-justice-news-55c5d72ea7e6261daea1",
       "title": "Toledo Drug Trafficker Sentenced to 22 Years in Prison",
       "url": "https://www.justice.gov/usao-ndoh/pr/toledo-drug-trafficker-sentenced-22-years-prison",
@@ -308,7 +376,7 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-16T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:12:15.255Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "sentencing",
@@ -326,7 +394,7 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-16T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:12:15.255Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "charge",
@@ -343,7 +411,7 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-16T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:12:15.255Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "conviction",
@@ -395,12 +463,29 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-16T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:12:15.255Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "charge",
       "topics": [
         "human trafficking"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-a9dc79c6715ee5628693",
+      "title": "Mexican Man Pleads Guilty to Alien Smuggling And Admits Involvement in Smuggling Event that Killed Honduran Woman",
+      "url": "https://www.justice.gov/usao-vt/pr/mexican-man-pleads-guilty-alien-smuggling-and-admits-involvement-smuggling-event-killed",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-16T12:00:00.000Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "conviction",
+      "topics": [
+        "human smuggling"
       ],
       "countries": [],
       "publicationAllowed": true
@@ -475,6 +560,23 @@
       "publicationAllowed": true
     },
     {
+      "id": "doj-justice-news-be0fc4409d843afbf17d",
+      "title": "Homeland Security Task Force Investigation Results in First-Ever Seizure of Fentanyl-Laced Vape Pens in Detroit",
+      "url": "https://www.justice.gov/usao-edmi/pr/homeland-security-task-force-investigation-results-first-ever-seizure-fentanyl-laced",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-16T12:00:00.000Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "report",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
       "id": "doj-justice-news-c3fd2870015b31571248",
       "title": "Massachusetts Woman Sentenced to More than 10 Years in Prison for Role in Drug Trafficking Conspiracy",
       "url": "https://www.justice.gov/usao-nh/pr/massachusetts-woman-sentenced-more-10-years-prison-role-drug-trafficking-conspiracy",
@@ -498,7 +600,7 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-16T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:12:15.255Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "report",
@@ -515,7 +617,7 @@
       "sourceId": "doj-justice-news",
       "sourceName": "U.S. Department of Justice · Justice News",
       "publishedAt": "2026-12-16T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "sentencing",
@@ -733,108 +835,6 @@
       "publicationAllowed": true
     },
     {
-      "id": "doj-justice-news-626921f93a975cd43280",
-      "title": "Extradited Nigerian National Sentenced for Money Laundering in Connection with Sextortion and Other Fraud Schemes",
-      "url": "https://www.justice.gov/opa/pr/extradited-nigerian-national-sentenced-money-laundering-connection-sextortion-and-other",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T01:45:30.204Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "sentencing",
-      "topics": [
-        "illicit finance"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-6e071961f0af84fb019d",
-      "title": "Eastern Oregon Drug Trafficker Pleads Guilty to Federal Methamphetamine Charge",
-      "url": "https://www.justice.gov/usao-or/pr/eastern-oregon-drug-trafficker-pleads-guilty-federal-methamphetamine-charge",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T16:44:45.227Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "conviction",
-      "topics": [
-        "drug markets"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-74bbcbfffdca55dbf97a",
-      "title": "Lawton Man Sentenced to Serve 15 Years in Federal Prison for Illegal Firearm Possession After Holding Woman Captive in Her Home for Days",
-      "url": "https://www.justice.gov/usao-wdok/pr/lawton-man-sentenced-serve-15-years-federal-prison-illegal-firearm-possession-after",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "retrievedAt": "2026-12-15T18:19:23.190Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "sentencing",
-      "topics": [
-        "arms trafficking"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-7e8be97d65a5382d9c98",
-      "title": "Hagerstown Man Sentenced for Selling Undercover Agent Pound of Methamphetamine",
-      "url": "https://www.justice.gov/usao-md/pr/hagerstown-man-sentenced-selling-undercover-agent-pound-methamphetamine",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "retrievedAt": "2026-12-15T16:46:51.313Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "sentencing",
-      "topics": [
-        "drug markets"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-8f83147e7d6761c72445",
-      "title": "Parolee Sentenced for being a Felon in Possession of a Firearm",
-      "url": "https://www.justice.gov/usao-wdmo/pr/parolee-sentenced-being-felon-possession-firearm",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "retrievedAt": "2026-12-15T21:47:00.323Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "sentencing",
-      "topics": [
-        "arms trafficking"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-bdd2d053f1b929cb0832",
-      "title": "Federal Jury finds Armed Career Criminal Guilty of Unlawful Possession of a Firearm",
-      "url": "https://www.justice.gov/usao-wdtn/pr/federal-jury-finds-armed-career-criminal-guilty-unlawful-possession-firearm-0",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-15T12:00:00.000Z",
-      "retrievedAt": "2026-12-15T20:55:06.716Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "report",
-      "topics": [
-        "arms trafficking"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
       "id": "europol-news-8d47516a4143458b9c01",
       "title": "Bulgarian-led Europol taskforce leads to 136 arrests for migrant smuggling across the Eastern Balkans",
       "url": "http://www.europol.europa.eu/media-press/newsroom/news/bulgarian-led-europol-taskforce-leads-to-136-arrests-for-migrant-smuggling-across-eastern-balkans",
@@ -858,7 +858,7 @@
       "sourceId": "treasury-press",
       "sourceName": "U.S. Treasury · Press releases",
       "publishedAt": "2026-12-10T22:30:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "report",
@@ -875,7 +875,7 @@
       "sourceId": "treasury-press",
       "sourceName": "U.S. Treasury · Press releases",
       "publishedAt": "2026-12-09T15:30:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "report",
@@ -960,7 +960,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-11-30T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -1115,7 +1115,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-10-09T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -1132,7 +1132,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-10-03T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -1149,7 +1149,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-08-19T12:00:00.000Z",
-      "retrievedAt": "2026-12-16T21:51:42.024Z",
+      "retrievedAt": "2026-12-16T22:22:56.158Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -1166,20 +1166,20 @@
       "name": "U.S. Department of Justice · Justice News",
       "url": "https://www.justice.gov/news/rss",
       "status": "fresh",
-      "checkedAt": "2026-12-16T21:51:42.024Z",
-      "lastSuccessAt": "2026-12-16T21:51:42.024Z",
+      "checkedAt": "2026-12-16T22:22:56.158Z",
+      "lastSuccessAt": "2026-12-16T22:22:56.158Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 120,
       "rights": "Public U.S. government release metadata; NarcoScope republishes titles, links and source clocks only.",
-      "detail": "25 source items read · 6 current in-scope · 40 retained metadata items published"
+      "detail": "25 source items read · 7 current in-scope · 40 retained metadata items published"
     },
     {
       "id": "un-news-law-crime",
       "name": "United Nations News · Law and crime prevention",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/law-and-crime-prevention/feed/rss.xml",
       "status": "fresh",
-      "checkedAt": "2026-12-16T21:51:42.024Z",
-      "lastSuccessAt": "2026-12-16T21:51:42.024Z",
+      "checkedAt": "2026-12-16T22:22:56.158Z",
+      "lastSuccessAt": "2026-12-16T22:22:56.158Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 180,
       "rights": "Public United Nations feed metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1190,8 +1190,8 @@
       "name": "Europol · Newsroom",
       "url": "https://www.europol.europa.eu/cms/api/rss/news",
       "status": "fresh",
-      "checkedAt": "2026-12-16T21:51:42.024Z",
-      "lastSuccessAt": "2026-12-16T21:51:42.024Z",
+      "checkedAt": "2026-12-16T22:22:56.158Z",
+      "lastSuccessAt": "2026-12-16T22:22:56.158Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 180,
       "rights": "Public European Union agency feed metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1202,8 +1202,8 @@
       "name": "U.S. Treasury · Press releases",
       "url": "https://home.treasury.gov/news/press-releases",
       "status": "fresh",
-      "checkedAt": "2026-12-16T21:51:42.024Z",
-      "lastSuccessAt": "2026-12-16T21:51:42.024Z",
+      "checkedAt": "2026-12-16T22:22:56.158Z",
+      "lastSuccessAt": "2026-12-16T22:22:56.158Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 240,
       "rights": "Public U.S. government release metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1214,8 +1214,8 @@
       "name": "Palimpsest · newswire publication-rights receipt",
       "url": "https://www.palimpsest.info/readings/newswire-latest.json",
       "status": "restricted",
-      "checkedAt": "2026-12-16T21:51:42.024Z",
-      "lastSuccessAt": "2026-12-16T21:51:42.024Z",
+      "checkedAt": "2026-12-16T22:22:56.158Z",
+      "lastSuccessAt": "2026-12-16T22:22:56.158Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
       "rights": "Receipt only. Source content remains suppressed whenever Palimpsest publication_allowed is false.",
@@ -1226,7 +1226,7 @@
       "name": "Seiche · global money-market context",
       "url": "https://api.seiche.info/api/v2/money-markets",
       "status": "stale",
-      "checkedAt": "2026-12-16T21:51:42.024Z",
+      "checkedAt": "2026-12-16T22:22:56.158Z",
       "lastSuccessAt": "2026-10-06T07:01:59.134Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
@@ -1238,12 +1238,12 @@
       "name": "Seiche · capital-market context",
       "url": "https://api.seiche.info/api/v2/world-markets?section=capital_markets",
       "status": "fresh",
-      "checkedAt": "2026-12-16T21:51:42.024Z",
-      "lastSuccessAt": "2026-12-16T21:51:42.024Z",
+      "checkedAt": "2026-12-16T22:22:56.158Z",
+      "lastSuccessAt": "2026-12-16T22:22:56.158Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
       "rights": "Read-only economic context receipt. Values never become NarcoScope illicit-market facts or person-level inferences.",
-      "detail": "seiche.world-markets.v1 · generated 2026-12-16T21:47:08.000Z"
+      "detail": "seiche.world-markets.v1 · generated 2026-12-16T22:22:15.000Z"
     }
   ],
   "caveats": [
