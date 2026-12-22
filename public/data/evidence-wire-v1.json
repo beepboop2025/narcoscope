@@ -1,6 +1,6 @@
 {
   "schema": "narcoscope.evidence-wire.v1",
-  "generatedAt": "2026-12-22T22:37:25.474Z",
+  "generatedAt": "2026-12-22T22:48:06.054Z",
   "status": "partial",
   "window": {
     "start": "2026-08-19T12:00:00.000Z",
@@ -14,7 +14,7 @@
       "sourceId": "europol-news",
       "sourceName": "Europol · Newsroom",
       "publishedAt": null,
-      "retrievedAt": "2026-12-22T22:37:25.474Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -31,7 +31,7 @@
       "sourceId": "europol-news",
       "sourceName": "Europol · Newsroom",
       "publishedAt": null,
-      "retrievedAt": "2026-12-22T22:37:25.474Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -48,7 +48,7 @@
       "sourceId": "europol-news",
       "sourceName": "Europol · Newsroom",
       "publishedAt": null,
-      "retrievedAt": "2026-12-22T22:37:25.474Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -162,6 +162,40 @@
       "publicationAllowed": true
     },
     {
+      "id": "doj-justice-news-33f1114cd62018900aab",
+      "title": "Rock Island Man Sentenced to 15 Years in Federal Prison for Drug Charges",
+      "url": "https://www.justice.gov/usao-sdia/pr/rock-island-man-sentenced-15-years-federal-prison-drug-charges",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "sentencing",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-34f9128cc9e2de63215f",
+      "title": "Weirton Man Sentenced for Role in Fentanyl Distribution Operation in Northern Panhandle",
+      "url": "https://www.justice.gov/usao-ndwv/pr/weirton-man-sentenced-role-fentanyl-distribution-operation-northern-panhandle",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "sentencing",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
       "id": "doj-justice-news-37efa1432b357aea8159",
       "title": "Bridgeville Man Pleads Guilty to Fentanyl Trafficking and Federal Firearm Charges in First Conviction Stemming from GOLD Program",
       "url": "https://www.justice.gov/usao-de/pr/bridgeville-man-pleads-guilty-fentanyl-trafficking-and-federal-firearm-charges-first",
@@ -197,6 +231,23 @@
       "publicationAllowed": true
     },
     {
+      "id": "doj-justice-news-6b886d23132d7b79c69b",
+      "title": "Three Men Sentenced for Roles in Ohio Valley Fentanyl Operation",
+      "url": "https://www.justice.gov/usao-ndwv/pr/three-men-sentenced-roles-ohio-valley-fentanyl-operation",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "sentencing",
+      "topics": [
+        "drug markets"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
       "id": "doj-justice-news-8873874ead9dd0ffda63",
       "title": "Pensacola Man Sentenced for Federal Firearm Offense",
       "url": "https://www.justice.gov/usao-ndfl/pr/pensacola-man-sentenced-federal-firearm-offense",
@@ -209,6 +260,40 @@
       "legalStage": "sentencing",
       "topics": [
         "arms trafficking"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-8e800a6eda0273eb8f67",
+      "title": "Six Defendants Sentenced to Combined 153 Years in Federal Prison for Violent Alien Smuggling and Kidnapping Scheme",
+      "url": "https://www.justice.gov/usao-sdfl/pr/six-defendants-sentenced-combined-153-years-federal-prison-violent-alien-smuggling-and",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "sentencing",
+      "topics": [
+        "human smuggling"
+      ],
+      "countries": [],
+      "publicationAllowed": true
+    },
+    {
+      "id": "doj-justice-news-904b644a8dd04ca6b931",
+      "title": "27 Members of a Dauphin County Drug Trafficking Conspiracy Indicted in Homeland Security Task Force Case",
+      "url": "https://www.justice.gov/usao-mdpa/pr/27-members-dauphin-county-drug-trafficking-conspiracy-indicted-homeland-security-task",
+      "sourceId": "doj-justice-news",
+      "sourceName": "U.S. Department of Justice · Justice News",
+      "publishedAt": "2026-12-22T12:00:00.000Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
+      "evidenceClass": "official-action",
+      "verificationState": "source-published",
+      "legalStage": "charge",
+      "topics": [
+        "drug markets"
       ],
       "countries": [],
       "publicationAllowed": true
@@ -659,99 +744,13 @@
       "publicationAllowed": true
     },
     {
-      "id": "doj-justice-news-ec1246a67ead57436d81",
-      "title": "Illegal Alien Sentenced to Federal Prison for Cocaine Trafficking in Calcasieu Parish",
-      "url": "https://www.justice.gov/usao-wdla/pr/illegal-alien-sentenced-federal-prison-cocaine-trafficking-calcasieu-parish",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-21T12:00:00.000Z",
-      "retrievedAt": "2026-12-21T18:05:44.733Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "sentencing",
-      "topics": [
-        "drug markets"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-f24871321dbfe8bd8112",
-      "title": "Former Fugitive Sentenced To Prison For 6 Years On Drug And Firearm Crimes Committed In American Canyon",
-      "url": "https://www.justice.gov/usao-ndca/pr/former-fugitive-sentenced-prison-6-years-drug-and-firearm-crimes-committed-american",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-21T12:00:00.000Z",
-      "retrievedAt": "2026-12-22T18:28:54.164Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "sentencing",
-      "topics": [
-        "drug markets",
-        "arms trafficking"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-0a04131526d8b9b37b3e",
-      "title": "Mexican National Pled Guilty to Conspiring to Possess With Intent to Distribute Cocaine",
-      "url": "https://www.justice.gov/usao-sdms/pr/mexican-national-pled-guilty-conspiring-possess-intent-distribute-cocaine",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-18T12:00:00.000Z",
-      "retrievedAt": "2026-12-19T20:07:06.566Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "report",
-      "topics": [
-        "drug markets"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-0d76ecfb29f0eaf89d9a",
-      "title": "Recidivist Drug Dealer Sentenced to Federal Prison After Seizure of Purple Fentanyl and Firearms Hoards",
-      "url": "https://www.justice.gov/usao-ndga/pr/recidivist-drug-dealer-sentenced-federal-prison-after-seizure-purple-fentanyl-and",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-18T12:00:00.000Z",
-      "retrievedAt": "2026-12-18T17:28:04.222Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "sentencing",
-      "topics": [
-        "drug markets"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
-      "id": "doj-justice-news-217a5b0d0815dc6d6404",
-      "title": "Drug Trafficker Sentenced to 10 Years in Federal Prison for Possession with Intent to Distribute Methamphetamine",
-      "url": "https://www.justice.gov/usao-wdar/pr/drug-trafficker-sentenced-10-years-federal-prison-possession-intent-distribute",
-      "sourceId": "doj-justice-news",
-      "sourceName": "U.S. Department of Justice · Justice News",
-      "publishedAt": "2026-12-18T12:00:00.000Z",
-      "retrievedAt": "2026-12-21T17:14:17.800Z",
-      "evidenceClass": "official-action",
-      "verificationState": "source-published",
-      "legalStage": "sentencing",
-      "topics": [
-        "drug markets"
-      ],
-      "countries": [],
-      "publicationAllowed": true
-    },
-    {
       "id": "treasury-press-e2c3f8e4db86fdc83213",
       "title": "Treasury Sanctions Corruption-Fueled Bahamian Drug Trafficking Network Threatening the United States",
       "url": "https://home.treasury.gov/news/press-releases/sb0716/",
       "sourceId": "treasury-press",
       "sourceName": "U.S. Treasury · Press releases",
       "publishedAt": "2026-12-16T13:30:00.000Z",
-      "retrievedAt": "2026-12-22T22:37:25.474Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
       "evidenceClass": "official-action",
       "verificationState": "source-published",
       "legalStage": "designation",
@@ -956,7 +955,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-11-30T12:00:00.000Z",
-      "retrievedAt": "2026-12-22T22:37:25.474Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -1043,7 +1042,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-10-09T12:00:00.000Z",
-      "retrievedAt": "2026-12-22T22:37:25.474Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -1060,7 +1059,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-10-03T12:00:00.000Z",
-      "retrievedAt": "2026-12-22T22:37:25.474Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -1077,7 +1076,7 @@
       "sourceId": "un-news-law-crime",
       "sourceName": "United Nations News · Law and crime prevention",
       "publishedAt": "2026-08-19T12:00:00.000Z",
-      "retrievedAt": "2026-12-22T22:37:25.474Z",
+      "retrievedAt": "2026-12-22T22:48:06.054Z",
       "evidenceClass": "official-release",
       "verificationState": "source-published",
       "legalStage": "not-applicable",
@@ -1093,21 +1092,21 @@
       "id": "doj-justice-news",
       "name": "U.S. Department of Justice · Justice News",
       "url": "https://www.justice.gov/news/rss",
-      "status": "aging",
-      "checkedAt": "2026-12-22T22:37:25.474Z",
-      "lastSuccessAt": "2026-12-22T22:27:19.217Z",
+      "status": "fresh",
+      "checkedAt": "2026-12-22T22:48:06.054Z",
+      "lastSuccessAt": "2026-12-22T22:48:06.054Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 120,
       "rights": "Public U.S. government release metadata; NarcoScope republishes titles, links and source clocks only.",
-      "detail": "Bounded fetch failed: HTTP 400"
+      "detail": "25 source items read · 5 current in-scope · 40 retained metadata items published"
     },
     {
       "id": "un-news-law-crime",
       "name": "United Nations News · Law and crime prevention",
       "url": "https://news.un.org/feed/subscribe/en/news/topic/law-and-crime-prevention/feed/rss.xml",
       "status": "fresh",
-      "checkedAt": "2026-12-22T22:37:25.474Z",
-      "lastSuccessAt": "2026-12-22T22:37:25.474Z",
+      "checkedAt": "2026-12-22T22:48:06.054Z",
+      "lastSuccessAt": "2026-12-22T22:48:06.054Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 180,
       "rights": "Public United Nations feed metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1118,8 +1117,8 @@
       "name": "Europol · Newsroom",
       "url": "https://www.europol.europa.eu/cms/api/rss/news",
       "status": "fresh",
-      "checkedAt": "2026-12-22T22:37:25.474Z",
-      "lastSuccessAt": "2026-12-22T22:37:25.474Z",
+      "checkedAt": "2026-12-22T22:48:06.054Z",
+      "lastSuccessAt": "2026-12-22T22:48:06.054Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 180,
       "rights": "Public European Union agency feed metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1130,8 +1129,8 @@
       "name": "U.S. Treasury · Press releases",
       "url": "https://home.treasury.gov/news/press-releases",
       "status": "fresh",
-      "checkedAt": "2026-12-22T22:37:25.474Z",
-      "lastSuccessAt": "2026-12-22T22:37:25.474Z",
+      "checkedAt": "2026-12-22T22:48:06.054Z",
+      "lastSuccessAt": "2026-12-22T22:48:06.054Z",
       "cadenceMinutes": 30,
       "staleAfterMinutes": 240,
       "rights": "Public U.S. government release metadata; NarcoScope republishes titles, links and source clocks only.",
@@ -1142,8 +1141,8 @@
       "name": "Palimpsest · newswire publication-rights receipt",
       "url": "https://www.palimpsest.info/readings/newswire-latest.json",
       "status": "restricted",
-      "checkedAt": "2026-12-22T22:37:25.474Z",
-      "lastSuccessAt": "2026-12-22T22:37:25.474Z",
+      "checkedAt": "2026-12-22T22:48:06.054Z",
+      "lastSuccessAt": "2026-12-22T22:48:06.054Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
       "rights": "Receipt only. Source content remains suppressed whenever Palimpsest publication_allowed is false.",
@@ -1154,7 +1153,7 @@
       "name": "Seiche · global money-market context",
       "url": "https://api.seiche.info/api/v2/money-markets",
       "status": "stale",
-      "checkedAt": "2026-12-22T22:37:25.474Z",
+      "checkedAt": "2026-12-22T22:48:06.054Z",
       "lastSuccessAt": "2026-10-06T07:01:59.134Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
@@ -1166,12 +1165,12 @@
       "name": "Seiche · capital-market context",
       "url": "https://api.seiche.info/api/v2/world-markets?section=capital_markets",
       "status": "fresh",
-      "checkedAt": "2026-12-22T22:37:25.474Z",
-      "lastSuccessAt": "2026-12-22T22:37:25.474Z",
+      "checkedAt": "2026-12-22T22:48:06.054Z",
+      "lastSuccessAt": "2026-12-22T22:48:06.054Z",
       "cadenceMinutes": 15,
       "staleAfterMinutes": 90,
       "rights": "Read-only economic context receipt. Values never become NarcoScope illicit-market facts or person-level inferences.",
-      "detail": "seiche.world-markets.v1 · generated 2026-12-22T22:22:26.000Z"
+      "detail": "seiche.world-markets.v1 · generated 2026-12-22T22:39:54.000Z"
     }
   ],
   "caveats": [
