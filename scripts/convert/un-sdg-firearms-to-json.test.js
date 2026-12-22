@@ -82,6 +82,16 @@ describe('un-sdg-firearms-to-json', () => {
     expect(artifact.meta.caveats.join(' ')).toMatch(/Tracing effectiveness is not arms-flow volume/i)
   })
 
+  it('keeps the UN label while resolving the 2026.Q4 spelling of the Bahamas', () => {
+    const { records } = buildFirearmsTracingArtifact({
+      data: [observation({ geoAreaCode: '44', geoAreaName: 'Bahamas (The)' })],
+    }, options)
+    expect(records[0]).toMatchObject({ iso3: 'BHS', m49: '44', country: 'Bahamas (The)' })
+    expect(() => buildFirearmsTracingArtifact({
+      data: [observation({ geoAreaName: 'Atlantis (The)' })],
+    }, options)).toThrow('unmapped country name: Atlantis (The)')
+  })
+
   it('extracts the current release attached to the exact SDG series', () => {
     expect(extractRelease([{
       series: [

@@ -14,6 +14,7 @@ const DEFAULT_ATLAS_PATH = path.join(ROOT, 'src/data/countries-ind.json')
  */
 export const COUNTRY_NAME_ALIASES = Object.freeze({
   'Antigua and Barbuda': 'Antigua and Barb.',
+  'Bahamas (The)': 'Bahamas',
   'Bolivia (Plurinational State of)': 'Bolivia',
   'Bosnia and Herzegovina': 'Bosnia and Herz.',
   'Central African Republic': 'Central African Rep.',
