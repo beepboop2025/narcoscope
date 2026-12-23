@@ -1,7 +1,7 @@
 {
   "schema": "narcoscope.global-market-catalog.v1",
   "status": "available",
-  "generatedAt": "2026-11-17T05:34:11.104Z",
+  "generatedAt": "2026-12-23T05:38:27.383Z",
   "datasets": [
     {
       "id": "global-drugs",
@@ -2490,8 +2490,8 @@
     {
       "id": "global-arms-economy",
       "title": "Arms transfers, informal economies and firm-reported corruption",
-      "generatedAt": "2026-11-17T05:34:11.104Z",
-      "sha256": "9561dfd5f987fea63e1898a5b4f1f80696dceb4ee79be28cb124969b7ad48962",
+      "generatedAt": "2026-12-23T05:38:27.383Z",
+      "sha256": "98170983800f56d5d50cb7e8c92538a0f68a636da3f1134a33b833d5a9a4eebb",
       "sources": [
         {
           "id": "wb-informality",
@@ -2535,13 +2535,13 @@
           "downloadUrl": "https://api.worldbank.org/v2/country/all/indicator/MS.MIL.MPRT.KD?format=json&per_page=20000&date=1960:2025",
           "license": "CC BY 4.0, explicitly stated on the individual World Bank indicator and metadata pages",
           "licenseUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.MPRT.KD",
-          "retrievedAt": "2026-11-17T05:33:22.058Z",
-          "sha256": "d9fcd0c0e6a62e0c116c92ce46d6bd4fae70167b6af20f41d0b09190c3001ed5",
-          "bytes": 4023705,
+          "retrievedAt": "2026-12-23T05:38:25.975Z",
+          "sha256": "665c4b266597f9893ef492582c0484e937fcb5520529b99bad31a5ecd46fbc25",
+          "bytes": 4023695,
           "notes": [
             "Source methodology and individual-series license: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.MPRT.KD",
             "Normalized the official WDI API response into individual observations. Nulls and original units are retained; no currency conversion or interpolation.",
-            "WDI source last updated: 2026-11-11. This is separate from the original retrieval clock."
+            "WDI source last updated: 2026-12-16. This is separate from the original retrieval clock."
           ]
         },
         {
@@ -2552,13 +2552,13 @@
           "downloadUrl": "https://api.worldbank.org/v2/country/all/indicator/MS.MIL.XPRT.KD?format=json&per_page=20000&date=1960:2025",
           "license": "CC BY 4.0, explicitly stated on the individual World Bank indicator and metadata pages",
           "licenseUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.XPRT.KD",
-          "retrievedAt": "2026-11-17T05:33:46.432Z",
-          "sha256": "8171b65fee8775743036fa471ff9bf9978ad78f63f09ba24465568e62f159915",
+          "retrievedAt": "2026-12-23T05:38:26.316Z",
+          "sha256": "42cb6994a84d1d4c04ac450cce89e8aa89ef4ffcdeefad82009b98357a46e2a1",
           "bytes": 3995418,
           "notes": [
             "Source methodology and individual-series license: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.XPRT.KD",
             "Normalized the official WDI API response into individual observations. Nulls and original units are retained; no currency conversion or interpolation.",
-            "WDI source last updated: 2026-11-11. This is separate from the original retrieval clock."
+            "WDI source last updated: 2026-12-16. This is separate from the original retrieval clock."
           ]
         },
         {
@@ -2569,13 +2569,13 @@
           "downloadUrl": "https://api.worldbank.org/v2/country/all/indicator/IC.FRM.CORR.ZS?format=json&per_page=10000&date=2002:2025",
           "license": "CC BY 4.0, explicitly stated on the individual World Bank indicator and metadata pages",
           "licenseUrl": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/IC.FRM.CORR.ZS",
-          "retrievedAt": "2026-11-17T05:34:11.104Z",
-          "sha256": "4c384694fd78fa10ff345040f8b5d05905aa58331eab1d928b7071cb2cf93f19",
-          "bytes": 1495427,
+          "retrievedAt": "2026-12-23T05:38:27.383Z",
+          "sha256": "edd3934b5428410a7586aa9168ee9b502b313de24c2d6bf15cc185037c9a21c0",
+          "bytes": 1495421,
           "notes": [
             "Source methodology and individual-series license: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/IC.FRM.CORR.ZS",
             "Normalized the official WDI API response into individual observations. Nulls and original units are retained; no currency conversion or interpolation.",
-            "WDI source last updated: 2026-11-11. This is separate from the original retrieval clock."
+            "WDI source last updated: 2026-12-16. This is separate from the original retrieval clock."
           ]
         }
       ],
@@ -7489,10 +7489,10 @@
           "featured": true,
           "coverage": {
             "observations": 17556,
-            "numericObservations": 9672,
+            "numericObservations": 9670,
             "reported": 0,
-            "estimated": 9672,
-            "unavailable": 7884,
+            "estimated": 9670,
+            "unavailable": 7886,
             "firstPeriod": "1960",
             "lastPeriod": "2025",
             "firstNumericPeriod": "1960",
@@ -8844,7 +8844,7 @@
                 "firstPeriod": "1960",
                 "lastPeriod": "2025",
                 "lastNumericPeriod": "2025",
-                "latestNumericObservations": 155
+                "latestNumericObservations": 154
               }
             ]
           }
@@ -11629,10 +11629,10 @@
       },
       "coverage": {
         "observations": 69768,
-        "numericObservations": 24232,
+        "numericObservations": 24230,
         "reported": 1755,
-        "estimated": 22477,
-        "unavailable": 45536,
+        "estimated": 22475,
+        "unavailable": 45538,
         "firstPeriod": "1960",
         "lastPeriod": "2025",
         "firstNumericPeriod": "1960",
