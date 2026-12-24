@@ -5,21 +5,21 @@
   "slug": "china-linked-precursor-incidents-official-record",
   "contentClass": "machine_brief",
   "publishability": "not_publishable_as_analysis_without_second_gate",
-  "dataAsOf": "2026-12-23",
-  "generatedAt": "2026-12-23T00:00:00.000Z",
-  "revisionHash": "07b4fbbc2b0522feb5f95be0b60f5fba71efffdb818f1d7642b87bff8bcf287f",
+  "dataAsOf": "2026-12-24",
+  "generatedAt": "2026-12-24T00:00:00.000Z",
+  "revisionHash": "15401c5369e9d9dbd64dd1ddedb7d123f3445c14d058fb96ada27f15fa3653b6",
   "inputArtifacts": [
     {
       "id": "china-public-aggregate-bridge",
       "path": "public/data/narcoscope-palimpsest-v1.json",
       "bytes": 16462,
-      "sha256": "6d04dab9082834f9e1a3501f6089a88a3bdf3a91f3e937e6b0caa1c192fed497"
+      "sha256": "33801077b344c22289bc29b7a4b4d5c2eea281ffa9de2c96e484c3c4fd779dd2"
     },
     {
       "id": "cdc-vsrr-offline-snapshot",
       "path": "src/data/overdose.json",
       "bytes": 489444,
-      "sha256": "dceffa2017d8abff9e27f8ee4f6e47a6bfa045ebab4c5ac611eed0fdd392c11b"
+      "sha256": "4f45e4dd2de57f162690f7bdce7b0a91229eb827f2249855420acd3cf26e4037"
     },
     {
       "id": "official-source-capabilities",
@@ -235,5 +235,5 @@
     "gateId": "machine-brief-gate.v1",
     "status": "passed"
   },
-  "contentHash": "d4d219faadc5b65d2d27a723d0e9f978acc905b0754dd813e4c1daa43d6cbd88"
+  "contentHash": "38834e774a10926c2366066940c7a195eab30772a1961d89475c20b761870dad"
 }
