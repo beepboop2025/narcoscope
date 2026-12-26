@@ -12,7 +12,7 @@
     "public-interest investigators"
   ],
   "use_cases": [
-    "Compare official retail-price, seizure, mortality, wastewater, and designation records.",
+    "Compare official mortality, wastewater, and designation records, and find the sources and units of retail-price and seizure records, whose values are withheld.",
     "Read newsroom analyses with sentence-level citations, correction history, and explicit abstentions.",
     "Import public aggregate China evidence or the official China-Pakistan-Myanmar country overlay through versioned Palimpsest bridges.",
     "Inspect pinned CPEC, Gwadar, CMEC, Kyaukpyu, Balochistan, and national economic coverage as a parallel Palimpsest context lane.",
