@@ -16,7 +16,8 @@ MCP protocol: 2026-07-28 stateless requests with server/discover; 2025-06-18 ini
 
 ## Use NarcoScope when
 
-- You need official aggregate retail-price, seizure, overdose, wastewater, precursor-report, wildlife-seizure, or public-designation context.
+- You need official aggregate overdose, wastewater, precursor-report, wildlife-seizure, or public-designation context.
+- You need the official source, edition and units of retail-price or drug-seizure records. Their values are withheld until UNODC gives written permission.
 - You need an evidence analysis whose statements link to exact sources and whose missing joins are explicit.
 - You need a machine brief or cited dossier that can be verified without relying on prose alone.
 - You need the official-only China aggregate or the China-Pakistan-Myanmar country overlay shared with the Palimpsest Intelligence Commons.
@@ -28,8 +29,10 @@ MCP protocol: 2026-07-28 stateless requests with server/discover; 2025-06-18 ini
 ## Start here
 
 - Research guide hub: https://narcoscope.com/research/
-- Official drug price data guide: https://narcoscope.com/research/drug-price-data/
-- Official drug seizure data guide: https://narcoscope.com/research/drug-seizure-data/
+- Privacy: https://narcoscope.com/privacy/
+- Terms of use and corrections: https://narcoscope.com/terms/
+- Official drug price source guide (values withheld): https://narcoscope.com/research/drug-price-data/
+- Official drug seizure source guide (values withheld): https://narcoscope.com/research/drug-seizure-data/
 - Provisional US overdose data guide: https://narcoscope.com/research/overdose-data/
 - Public precursor incident evidence guide: https://narcoscope.com/research/precursor-incidents/
 - Connected China, CPEC, Balochistan, BRI and Myanmar research: https://narcoscope.com/api/v1/connected-research

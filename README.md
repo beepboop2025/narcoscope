@@ -44,12 +44,17 @@ The staged/live/Registry boundary and mandatory publication sequence are recorde
 
 ## What it shows
 
-- **Street Prices** — retail price trends by country, with a purity-adjusted view
-  and an *affordability* lens (price expressed as days of average local income).
-- **Precursor Flows & Prices** — trafficking corridors and precursor-chemical
-  prices, with source hubs (notably China) highlighted.
-- **Flow Map** — an Equal-Earth world map of corridor arcs, animated over time.
-- **Triangulation** — reads seizures against modalities that interdiction
+- **Street Prices, Price History, Flow Map and Seizure Trends**: source metadata
+  only. These views name the UNODC World Drug Report tables, editions and units.
+  The values are withheld until UNODC gives written permission.
+- **Precursor Flows**: trafficking corridors for precursor chemicals, with source
+  hubs (notably China) highlighted. INCB publishes no precursor prices, so none
+  are shown.
+- **Data library**: published observations with their units and dates: Statistics
+  Canada wastewater measurements, conventional-arms transfers and informal-economy
+  estimates.
+- **Triangulation**: withheld on the site while its price and seizure inputs are.
+  The method reads seizures against modalities that interdiction
   agencies do *not* collect. Seizure volume moves with enforcement capacity at
   least as much as with trafficking volume, and nothing inside the seizure data
   separates the two; overdose mortality (vital-statistics registrars) and
@@ -102,7 +107,7 @@ tooltips that explain each figure in human terms.
 
 ## Screenshots
 
-> **Street Prices now ships official data**: UNODC World Drug Report 2025, Statistical Annex 8.1 (retail per-gram prices + purities, 2019 to 2023, 208 records across 69 countries), with World Bank GDP-per-capita (2024) powering the affordability lens. Where no official source publishes a figure at the grain shown (Myanmar region-level seizure corridors, precursor inflows and the synthetic-drug index, and precursor prices), the app marks the field unavailable, with the reason, instead of illustrating it.
+> **Prices and seizures are source metadata only.** The site names the UNODC World Drug Report annexes for retail prices, purity and seizures, and withholds their values. Where no official source publishes a figure at the grain shown (Myanmar region-level seizure corridors, precursor inflows and the synthetic-drug index, and precursor prices), the app marks the field unavailable, with the reason, instead of illustrating it.
 
 A dark, motion-led interface: a WebGL globe traces precursor corridors out of their
 source hubs (coral) toward transit and destination nodes (cyan), headings reveal
@@ -111,14 +116,6 @@ gated behind `prefers-reduced-motion` and falls back to a lightweight 2D canvas 
 mobile / WebGL-less devices.
 
 ![NarcoScope — WebGL hero globe](docs/screenshots/hero.png)
-
-**Street Prices** — price trends + affordability lens, with a plain-English summary:
-
-![Street Prices](docs/screenshots/street-prices.png)
-
-**Flow Map** — Equal-Earth world map of precursor corridors, animated by year:
-
-![Flow Map](docs/screenshots/flow-map.png)
 
 **Myanmar Focus** — province-level Golden Triangle detail:
 
@@ -180,7 +177,7 @@ reason, and any score that depends on it is withheld too. Every generated
 dataset carries a provenance header naming its source, retrieval date and
 extraction rules.
 
-- UNODC — Drugs: prices & World Drug Report — https://dataunodc.un.org
+- UNODC — Drugs: prices & World Drug Report (source metadata only; values withheld) — https://dataunodc.un.org
 - INCB — Precursors Report 2025 (exact audited PDF) — https://www.incb.org/incb/uploads/documents/Publications/AnnualReports/AR2025/Precursors_Report/E_INCB_2025_4_eng.pdf
 - CDC NCHS — VSRR provisional drug overdose death counts — https://data.cdc.gov/NCHS/VSRR-Provisional-Drug-Overdose-Death-Counts/xkb8-kh2a
 - Statistics Canada — drug metabolites in municipal wastewater — https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1310087101
@@ -320,9 +317,9 @@ playbook is [`docs/DATA_PIPELINE.md`](./docs/DATA_PIPELINE.md).
 
 ## Current coverage limits
 
-Price-per-pure-gram calculations require known purity. Street-price and
-qualified precursor-flow records retain their cited UNODC and INCB sources;
-a citable precursor-price series and the Myanmar dataset remain unavailable.
+Street-price records name their UNODC source and carry no values. Qualified
+precursor-flow records retain their cited INCB source; a citable precursor-price
+series and the Myanmar dataset remain unavailable.
 Wastewater coverage is Canada. The Designations tab uses OFAC as its sole
 designating authority. These limits are not estimates of missing observations.
 
@@ -346,7 +343,7 @@ NBS statistical-data attribution, World Bank CC BY 4.0 attribution and publisher
 
 The shared dark research interface connects NarcoScope and Palimpsest. The data library queries source-native country, city, category, breakdown and period observations; it includes linked choropleth maps, comparison histories, geographic bars, source-record inspection and attributed CSV downloads. Existing seizure, organized-crime, regional, overdose and wastewater views remain accessible.
 
-The new library contains 129,217 source cells (74,373 numerical observations and 54,844 explicitly unavailable cells) across 58 indicators. Sources include the WDR2026 drug annexes, monthly Statistics Canada wastewater measurements, World Bank informality estimates, and source-licensed WDI conventional-arms and firm-survey series. Armament transfer TIV is not a monetary value or a classification of illegal trade. Informality models do not measure the entire black economy. Each source retains its reference dates and restrictions.
+The new library contains 129,217 source cells (74,373 numerical observations and 54,844 explicitly unavailable cells) across 58 indicators. The hosted catalog, API and exports leave out the values of the WDR2026 drug annexes and keep their source metadata. The other sources include monthly Statistics Canada wastewater measurements, World Bank informality estimates, and source-licensed WDI conventional-arms and firm-survey series. Armament transfer TIV is not a monetary value or a classification of illegal trade. Informality models do not measure the entire black economy. Each source retains its reference dates and restrictions.
 
 `npm run markets:check` verifies the public source-bound catalog and contracts; `npm run workspace:build` produces the portable explorer used by Palimpsest. `/api/v1/markets` discovers coverage and valid filter combinations; `/api/v1/market-observations` returns paginated measurements. The MCP equivalents are `get_market_catalog` and `query_market_observations`. The source datasets remain external to the initial JavaScript bundle.
 

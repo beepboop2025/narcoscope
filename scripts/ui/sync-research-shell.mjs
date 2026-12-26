@@ -2,7 +2,7 @@ import fs from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { renderFamilyHeader } from './family-header.mjs'
 
-const files = ['developers/index.html', 'research/index.html', ...['drug-price-data', 'drug-seizure-data', 'overdose-data', 'precursor-incidents'].map(name => `research/${name}/index.html`)]
+const files = ['developers/index.html', 'privacy/index.html', 'terms/index.html', 'research/index.html', ...['drug-price-data', 'drug-seizure-data', 'overdose-data', 'precursor-incidents'].map(name => `research/${name}/index.html`)]
 const start = '<!-- FAMILY_HEADER_START -->'
 const end = '<!-- FAMILY_HEADER_END -->'
 const expected = `${start}\n${renderFamilyHeader()}\n${end}`

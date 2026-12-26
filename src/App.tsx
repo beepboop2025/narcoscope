@@ -141,7 +141,7 @@ export default function App() {
                 <a className="hero-action" href="/developers/#first-result">Connect API or MCP</a>
               </nav>
             </div>
-            <aside className="entry-atlas" aria-label="Choose a research lane"><p>Start with a question</p><button type="button" onClick={() => selectTab('drugs', true)}><span>Drugs and public health</span><strong>What do the reported measures show?</strong><small>Prices, seizures, cultivation and harms.</small></button><button type="button" onClick={() => selectTab('arms', true)}><span>Arms and enforcement</span><strong>How do sources describe the flows?</strong><small>Reported transfers, tracing and their limits.</small></button><button type="button" onClick={() => selectTab('economy', true)}><span>Informal economies</span><strong>What is being measured?</strong><small>Keep model estimates and official records distinct.</small></button><p className="entry-atlas-note">Sources, units and observation periods remain visible in each research view.</p></aside>
+            <aside className="entry-atlas" aria-label="Choose a research lane"><p>Start with a question</p><button type="button" onClick={() => selectTab('drugs', true)}><span>Drugs and public health</span><strong>What do the reported measures show?</strong><small>Wastewater measurements, plus the sources of price and seizure records.</small></button><button type="button" onClick={() => selectTab('arms', true)}><span>Arms and enforcement</span><strong>How do sources describe the flows?</strong><small>Reported transfers, tracing and their limits.</small></button><button type="button" onClick={() => selectTab('economy', true)}><span>Informal economies</span><strong>What is being measured?</strong><small>Keep model estimates and official records distinct.</small></button><p className="entry-atlas-note">Sources, units and observation periods remain visible in each research view.</p></aside>
             <AuthorityBar tab={tab} label={TABS.find((item) => item.id === tab)?.label ?? 'Illicit-economy evidence'} />
           </div>
         </div>
@@ -243,7 +243,15 @@ export default function App() {
             <a href="https://t.me/NarcoScopeEvidenceBot?start=ref_site_footer" target="_blank" rel="noreferrer">Evidence bot</a>
             <a href="https://t.me/EvidenceSignalDesk" target="_blank" rel="noreferrer">Evidence Signal</a>
             <a href="https://github.com/beepboop2025/narcoscope" target="_blank" rel="noreferrer">Source code</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="/terms/">Terms</a>
           </nav>
+          <p className="disclaimer">
+            NarcoScope is run by LIQUILENS PRIVATE LIMITED, CIN U62011RJ2026PTC116792. Registered office:
+            A-86, Tapovan Vihar, Jagatpura, Jaipur, Rajasthan 302017, India. Questions and grievances:
+            Mrinal Singh Meena, Founder and Director,{' '}
+            <a href="mailto:mrinal@liquilens.in">mrinal@liquilens.in</a>.
+          </p>
         </footer>
     </div>
   )
