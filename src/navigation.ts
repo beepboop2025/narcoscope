@@ -47,7 +47,7 @@ export const LENS_GROUPS: readonly LensGroup[] = [
     id: 'data', label: 'Data library', eyebrow: 'Explore observations',
     items: [
       { id: 'data', label: 'World data explorer', shortLabel: 'All datasets', description: 'Explore source-defined observations through linked maps, histories and record-level tables.' },
-      { id: 'drugs', label: 'Drug markets and harms', shortLabel: 'Drugs', description: 'Compare substances, prices, seizures, cultivation and public-health measurements with their original units.' },
+      { id: 'drugs', label: 'Drug markets and harms', shortLabel: 'Drugs', description: 'Compare published wastewater measurements, and find the sources and units of price, seizure and treatment records whose values are withheld.' },
       { id: 'arms', label: 'Arms and enforcement', shortLabel: 'Arms', description: 'Inspect reported arms statistics and their scope; formal transfers and tracing do not measure the illegal market.' },
       { id: 'economy', label: 'Black economy and informality', shortLabel: 'Black economy', description: 'Follow modeled informal activity and reported economic-crime measures without equating informality with crime.' },
     ],
@@ -69,10 +69,10 @@ export const LENS_GROUPS: readonly LensGroup[] = [
     label: 'Markets',
     eyebrow: 'Price + movement',
     items: [
-      { id: 'prices', label: 'Street prices', shortLabel: 'Prices', description: 'Rank reported retail prices across countries with affordability and purity boundaries.' },
-      { id: 'pricehistory', label: 'Price history · 30 years', shortLabel: '30-year history', description: 'Trace long-run price change without flattening gaps in the official series.' },
-      { id: 'flows', label: 'Precursor flows + prices', shortLabel: 'Precursors', description: 'Read published precursor corridors beside price context and source precision.' },
-      { id: 'map', label: 'Global flow map', shortLabel: 'Flow map', description: 'Explore country-level seizure records and published corridor relationships spatially.' },
+      { id: 'prices', label: 'Street prices', shortLabel: 'Prices', description: 'Find the official source of retail price records. Values are withheld until the publisher gives permission.' },
+      { id: 'pricehistory', label: 'Price history · 30 years', shortLabel: '30-year history', description: 'Find the official source of the long-run price series. Values are withheld until the publisher gives permission.' },
+      { id: 'flows', label: 'Precursor flows + prices', shortLabel: 'Precursors', description: 'Read published precursor corridors with their source precision. No official source publishes precursor prices.' },
+      { id: 'map', label: 'Global flow map', shortLabel: 'Flow map', description: 'Find the official source of country-level seizure records. Values are withheld until the publisher gives permission.' },
     ],
   },
   {
@@ -80,7 +80,7 @@ export const LENS_GROUPS: readonly LensGroup[] = [
     label: 'Harm',
     eyebrow: 'Outcome record',
     items: [
-      { id: 'seizuretrends', label: 'Seizure trends', shortLabel: 'Seizures', description: 'Compare annual world totals and country movers while preserving reporting lag.' },
+      { id: 'seizuretrends', label: 'Seizure trends', shortLabel: 'Seizures', description: 'Find the official source of annual seizure totals. Values are withheld until the publisher gives permission.' },
       { id: 'states', label: 'US overdose map', shortLabel: 'US overdose', description: 'Inspect provisional state mortality by substance, year and population-adjusted rate.' },
     ],
   },
@@ -89,7 +89,7 @@ export const LENS_GROUPS: readonly LensGroup[] = [
     label: 'Networks',
     eyebrow: 'Cross-record joins',
     items: [
-      { id: 'triangulate', label: 'Triangulation', shortLabel: 'Triangulation', description: 'Find places where supply, price and harm move together—or visibly disagree.' },
+      { id: 'triangulate', label: 'Triangulation', shortLabel: 'Triangulation', description: 'See which records a comparison of supply, price and harm needs. It is withheld while its price and seizure inputs are.' },
       { id: 'designations', label: 'Entity and action register', shortLabel: 'Entities', description: 'Search privacy-minimized public legal actions while keeping designation, charge, sanction and conviction states distinct.' },
       { id: 'illicitfinance', label: 'Finance typologies', shortLabel: 'Finance', description: 'Keep public designation facts separate from reference typologies and inference.' },
       { id: 'wildlife', label: 'Wildlife seizures', shortLabel: 'Wildlife', description: 'Inspect the adjacent confiscation record without treating correlation as a shared cause.' },
