@@ -20,8 +20,15 @@ Capture is always local. Public publication is a separate, opt-in lane: it
 compares the candidate with the artifact on the current remote branch while
 ignoring heartbeat-only collection clocks. A new isolated commit is pushed only
 when public items, legal stages, source states, rights, or nonvolatile receipt
-details change. The push is never forced, so a concurrent main-branch advance
-fails closed and is retried by the next timer run.
+details change. A failed fetch counts as one state, however its failure is
+worded; the source's own status still counts. The push is never forced, so a
+concurrent main-branch advance fails closed and is retried by the next timer run.
+
+Every push rebuilds the whole site, so the lane pushes at most once an hour
+(`NARCOSCOPE_WIRE_PUBLISH_MIN_MINUTES`, 60 by default, 0 for no limit). Capture,
+history and heartbeat keep their ten-minute clock. A change that has to wait is
+not lost: the next run compares its own capture with what is public then, and
+`publication-status.json` says `waiting` in the meantime.
 
 It does **not** turn headlines into atlas facts, copy article bodies, publish
 Palimpsest-restricted items, infer countries from names, or join Seiche market
@@ -152,6 +159,7 @@ shellcheck deploy/wire/collect.sh deploy/wire/install.sh
 bash deploy/wire/collect.test.sh
 bash deploy/wire/caddy.test.sh
 bash deploy/wire/install.test.sh
+bash deploy/wire/publish.test.sh
 # After importing the exact-path handle before the existing catch-all:
 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
 ```
