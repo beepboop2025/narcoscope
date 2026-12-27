@@ -15,3 +15,15 @@ describe('wire timer installation', () => {
     expect(stdout).toContain('NarcoScope wire timer install tests passed')
   })
 })
+
+describe('wire publication', () => {
+  it('publishes at most once an hour and loses no change', async () => {
+    // Hermetic: a temporary bare origin and a stand-in collector, no network.
+    const { stdout } = await execFileAsync('bash', ['deploy/wire/publish.test.sh'], {
+      cwd: new URL('../..', import.meta.url),
+      encoding: 'utf8',
+    })
+
+    expect(stdout).toContain('NarcoScope wire publication tests passed')
+  }, 60_000)
+})

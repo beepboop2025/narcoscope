@@ -9,6 +9,7 @@ REPO="${NARCOSCOPE_REPO:-/opt/narcoscope}"
 STATE_DIR="${NARCOSCOPE_WIRE_STATE_DIR:-/var/lib/narcoscope-wire}"
 LOCK_DIR="${NARCOSCOPE_WIRE_LOCK_DIR:-/run/lock/narcoscope-wire}"
 PUBLISH="${NARCOSCOPE_WIRE_PUBLISH:-0}"
+PUBLISH_MIN_MINUTES="${NARCOSCOPE_WIRE_PUBLISH_MIN_MINUTES:-60}"
 DEPLOY_KEY="${NARCOSCOPE_WIRE_DEPLOY_KEY:-/root/.ssh/narcoscope_deploy}"
 BRANCH="${NARCOSCOPE_WIRE_BRANCH:-main}"
 RUN_ROOT="${NARCOSCOPE_WIRE_RUN_ROOT:-/var/tmp}"
@@ -23,6 +24,7 @@ log() { echo "[$(date -u +%Y-%m-%dT%H:%M:%SZ)] $*"; }
 [[ "$LOCK_DIR" = /* && "$LOCK_DIR" != "/" ]] || { log "FAIL: unsafe lock directory"; exit 1; }
 [[ "$PUBLIC_DIR" = /* && "$PUBLIC_DIR" != "/" ]] || { log "FAIL: unsafe public heartbeat directory"; exit 1; }
 [[ "$PUBLISH" = "0" || "$PUBLISH" = "1" ]] || { log "FAIL: NARCOSCOPE_WIRE_PUBLISH must be 0 or 1"; exit 1; }
+[[ "$PUBLISH_MIN_MINUTES" =~ ^(0|[1-9][0-9]{0,2})$ ]] || { log "FAIL: NARCOSCOPE_WIRE_PUBLISH_MIN_MINUTES must be a whole number from 0 to 999"; exit 1; }
 
 PUBLIC_DIR="$(node -e 'process.stdout.write(require("node:path").resolve(process.argv[1]))' "$PUBLIC_DIR")"
 [[ "$PUBLIC_DIR" != "/" ]] || { log "FAIL: unsafe public heartbeat directory"; exit 1; }
@@ -147,6 +149,22 @@ publish_if_changed() {
   printf -v GIT_SSH_COMMAND 'ssh -i %q -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes' "$DEPLOY_KEY"
   export GIT_SSH_COMMAND
   git -C "$REPO" fetch --quiet origin "$BRANCH"
+
+  # Every push rebuilds the whole site. The capture keeps its ten-minute clock; a
+  # change waits here until the last published wire is old enough. Nothing is
+  # lost: the next run compares its own capture with what is public then. A
+  # commit clock ahead of ours is no reason to wait.
+  local last_published age_seconds
+  last_published="$(git -C "$REPO" log -1 --format=%ct "origin/${BRANCH}" -- "public/data/evidence-wire-v1.json")"
+  if [[ "$PUBLISH_MIN_MINUTES" -gt 0 && "$last_published" =~ ^[0-9]+$ ]]; then
+    age_seconds=$(( $(date -u +%s) - last_published ))
+    if (( age_seconds >= 0 && age_seconds < PUBLISH_MIN_MINUTES * 60 )); then
+      write_publication_receipt "waiting" "$(git -C "$REPO" rev-parse "origin/${BRANCH}")"
+      log "last wire publication was $(( age_seconds / 60 )) minutes ago; the next one waits until $PUBLISH_MIN_MINUTES minutes have passed"
+      return
+    fi
+  fi
+
   RUN_BASE="$(mktemp -d "${RUN_ROOT%/}/narcoscope-wire.XXXXXX")"
   RUN_DIR="$RUN_BASE/worktree"
   git -C "$REPO" worktree add --quiet --detach "$RUN_DIR" "origin/${BRANCH}"

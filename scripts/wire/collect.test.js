@@ -213,6 +213,15 @@ describe('evidence wire assembly', () => {
     expect(sourceFailure.sources[0].status).toBe('aging')
     expect(wiresSemanticallyEqual(heartbeat, sourceFailure)).toBe(false)
 
+    // The same failure in other words is no news. The source going stale is.
+    const failedOtherwise = await buildWire({ config: oneSource, previous: sourceFailure, now: new Date('2026-08-31T00:30:00Z'), fetchImpl: async () => { throw new Error('response exceeds 2097152 byte ceiling') } })
+    expect(failedOtherwise.sources[0].detail).not.toBe(sourceFailure.sources[0].detail)
+    expect(failedOtherwise.sources[0].status).toBe('aging')
+    expect(wiresSemanticallyEqual(sourceFailure, failedOtherwise)).toBe(true)
+    const stale = await buildWire({ config: oneSource, previous: failedOtherwise, now: new Date('2026-08-31T08:00:00Z'), fetchImpl: async () => { throw new Error('offline') } })
+    expect(stale.sources[0].status).toBe('stale')
+    expect(wiresSemanticallyEqual(failedOtherwise, stale)).toBe(false)
+
     const changedItem = structuredClone(heartbeat)
     changedItem.items[0].legalStage = 'conviction'
     expect(wiresSemanticallyEqual(heartbeat, changedItem)).toBe(false)

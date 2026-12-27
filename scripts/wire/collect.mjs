@@ -387,8 +387,13 @@ export function validateWire(payload) {
   return payload
 }
 
+// A failed fetch is one state, however the failure is worded. The same oversized
+// response reads as a timeout in one run and as a byte ceiling in the next; each
+// flip used to publish the whole site again. What a reader has to know, that the
+// source is aging, stale or unavailable, is its status, and that still counts.
 function semanticDetail(value) {
   return text(value)
+    .replace(/^Bounded fetch failed: .*$/s, '<failed-fetch>')
     .replace(
       /\b\d+ source items read · \d+ current in-scope · \d+ retained metadata items published\b/g,
       '<successful-source-window>',
