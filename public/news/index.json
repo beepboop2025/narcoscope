@@ -1,7 +1,7 @@
 {
   "schemaVersion": "narcoscope.newsroom.index.v1",
   "title": "NarcoScope evidence newsroom",
-  "generatedAt": "2027-01-01T00:00:00.000Z",
+  "generatedAt": "2027-01-02T00:00:00.000Z",
   "feeds": {
     "json": "/news/feed.json",
     "atom": "/news/feed.xml"
@@ -13,14 +13,14 @@
       "title": "What the 2025 INCB precursor report says about China-linked incidents—and what it does not prove",
       "dek": "Nine reported incidents, nearly five tonnes, and one crucial missing join: the official record identifies an origin, but it does not establish a causal chain to US deaths or measure lawful industrial trade.",
       "contentClass": "automated_evidence_analysis",
-      "dataAsOf": "2027-01-01",
+      "dataAsOf": "2027-01-02",
       "publishedAt": "2026-08-12T00:00:00.000Z",
-      "updatedAt": "2027-01-01T00:00:00.000Z",
+      "updatedAt": "2027-01-02T00:00:00.000Z",
       "htmlUrl": "/news/china-linked-precursor-incidents-official-record.html",
       "dossierUrl": "/news/china-linked-precursor-incidents-official-record.dossier.json",
       "machineBriefUrl": "/news/china-linked-precursor-incidents-official-record.machine-brief.json",
-      "revisionHash": "0aa2faf0c491451c5d2ceb214ae8df54856c65715729999e2fdbcb08a83b9c1b",
-      "contentHash": "1eb1186afcb37ad951d30c3e4ad35bdedc44bff2a5a5f089fb922513620280f5",
+      "revisionHash": "19c1bf133294dcb10a7cd66de853ab99ec2251a9f6871cb9c63893bf18c9aa18",
+      "contentHash": "f4c24eb6900cf111d18745c4bdc99c21d196cee9417bcb2cffc512bb6007c95f",
       "automationDisclosure": "Written by deterministic typed templates from checked-in official-source aggregates; no generative model is used at build time.",
       "humanReviewStatus": "not_recorded",
       "correctionsStatus": "none_recorded",
